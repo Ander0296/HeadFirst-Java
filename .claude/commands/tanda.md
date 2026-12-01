@@ -13,14 +13,15 @@ Aplicá el **flujo por tanda** completo de CLAUDE.md (no lo leas con
 Read: ya lo tenés cargado), respetando el presupuesto de contexto:
 
 1. Leé el material de la tanda en orden de página.
-2. Explicámelo PÁGINA POR PÁGINA, anunciando siempre cuál ("PÁGINA
-   446:", "PANTALLAZO 2:") para que pueda seguir el libro con la
-   vista. En español, con palabras propias, COMPRIMIENDO — no
-   transcribiendo. Toda frase en inglés va con su traducción AL LADO.
-   Si aparece sintaxis o una base que no vimos, frená y explicala
-   primero.
-3. Mostrame el código clave en el chat, comentado solo en las líneas
-   que enseñan algo nuevo.
+2. TRADUCÍ FIEL Y COMPLETO cada página al archivo del capítulo en
+   `~/Documents/Java/50 Libro - Head First Java/` (flujo, paso 2):
+   `## Página X`, traducción literal sin saltear nada (anotaciones a
+   mano incluidas), el código idéntico, y tus aportes aparte en
+   callouts `> [!tip] 🧑‍🏫 Del profe`. Nunca dentro del repo.
+3. En el chat NO repitas la traducción: decime qué páginas quedaron,
+   los puntos clave en una línea cada uno y lo que haga falta para
+   entender. Si aparece sintaxis o una base que no vimos, frená y
+   explicala primero.
 4. Si la tanda trae ejercicios del libro, avisame cuáles son y creales
    su archivo de arranque (código → `ejercicios/ejNN-nombre/`;
    papel → `ejercicios/libNN-nombre.md`), con el `/entrega` relleno al

@@ -646,3 +646,7 @@ Si no escribís super(), el compilador lo agrega sin argumentos.
 s127 — super() va primero:
 super(); va primero: la superclase se termina de construir antes que la subclase.
 public Boop(int i) { super(); size = i; }
+
+s128 — super con argumentos:
+public Hippo(String name) { super(name); }
+Una clase abstracta tiene constructor: corre cada vez que se crea una subclase.

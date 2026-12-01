@@ -7,9 +7,9 @@ Ejercicios: ver EJERCICIOS.md.
 
 ## INICIO RÁPIDO
 
-- Última página: 679 de 1629 (39%) — cap. 9, `super()` va primero (Sesión #127). **Próximo: pág. 680 (lo que sigue al recuadro de Boop).** Desde java-s117 se lee en la app de Android: el número de página sale ABAJO A LA IZQUIERDA ("Page X of 1629"); salta de a 2 por pantalla sin perder contenido. Deuda de páginas: PENDIENTES.md (la triagea `/pendientes`).
-- Última sesión: **Sesión #127** (tanda de 4 pantallazos, 2026-10-23: pág. 677-679, `super()` va primero).
-- PRÓXIMA SESIÓN: `/rename java-s154` (sale SIEMPRE de esta línea, NO se calcula: es un contador distinto al de las tandas. La última fue java-s153 (20/11): sin tanda; se creó el vault de Obsidian `~/Proyectos/Java-Notas` + `/nota` — pasos en ToDo/configurar-vault-java.md; el vault solo llega al otro PC con Obsidian Sync.) ⚠ AVISAR EN EL ARRANQUE: el 30/11 (java-s154) el vault se MUDÓ a `~/Documents/Java` (bóveda "Java", elección del usuario) y se armó de nuevo en el otro PC; manda esa copia. En el PC de java-s153 queda la vieja en `~/Proyectos/Java-Notas`: rescatar notas propias si hay, quitarla de Obsidian, borrarla y conectar la bóveda remota en `~/Documents/Java` (ToDo/configurar-vault-java.md, paso 2).
+- Última página: 685 de 1629 (39%) — cap. 9, `super(name)`: constructor de la superclase con argumentos (Sesión #128). **Próximo: pág. 687** (la pantalla que sigue a la de MakeHippo/"Buffy"). Se lee en la app de Android: número de página ABAJO A LA IZQUIERDA; salta de a 2 por pantalla sin perder contenido. ⚠ `paginas/` es la carpeta de TODAS las capturas del sistema: la tanda son las más nuevas, a pantalla completa (1918x1078) y sacadas seguidas. Deuda de páginas: PENDIENTES.md.
+- Última sesión: **Sesión #128** (tanda de 4 pantallazos, 2026-11-30: pág. 681-685, `super(name)`; la 679 vino repetida).
+- PRÓXIMA SESIÓN: `/rename java-s155` (sale SIEMPRE de esta línea, NO se calcula: es un contador distinto al de las tandas. La última fue java-s154 (30/11): vault de Obsidian mudado a `~/Documents/Java` y desde ahora lo mantiene Claude con `/nota`; + Sesión #128.) ⚠ AVISAR EN EL ARRANQUE: el 30/11 (java-s154) el vault se MUDÓ a `~/Documents/Java` (bóveda "Java", elección del usuario) y se armó de nuevo en el otro PC; manda esa copia. En el PC de java-s153 queda la vieja en `~/Proyectos/Java-Notas`: rescatar notas propias si hay, quitarla de Obsidian, borrarla y conectar la bóveda remota en `~/Documents/Java` (ToDo/configurar-vault-java.md, paso 2).
 - Ejercicios: abiertos lib28, lib29, lib30, **lib31** (Sharpen constructor de Car), **lib32** (Sharpen constructores de Duck), **ej19** Pool Puzzle Of76 (cap. 8) y **ej20** RE-ESTUDIO de == vs. equals() (r1 bis MAL el 08/10: releer #104 y #55 antes). **lib27** Monster/Vampire r1 BIEN 4/4 (r2 al 17/10).
 - ⚠ **15 repasos en cola** tras el triage del 19/10 (14 vencidos al 09/11; el más viejo, ej11 XCopy/Clock r1, del 2026-08-03). Se atacan por RIESGO, no por fecha: primero interface vs. clase abstracta r1 (compilador vs. JVM r2 ter BIEN el 09/11, r3 al 09/12); el arranque lo crea `/repaso`. Regla de vuelta: tanda nueva primero, repaso solo si sobra energía. **Sharpen pág. 80-81 GRADUADO (01/10)** con el r3 bis: "concatena" y "arreglo" sin pistas; evaluar `22 < 15` salió recién con pista (mirarlo en el examen). Errores a vigilar: media consigna, "no se ejecuta" cuando revienta, no nombrar la excepción, "lista" por arreglo, hardcodear en vez de `.length`, no EVALUAR la condición con el valor real (ToDo/entregar-un-ejercicio.md).
 - SPOILERS leídos y NO explicados (retomar solo al entregarse cada ejercicio): pág. 197-199, 257, 260-263, 319-321, 388-391, 538-540 (soluciones del cap. 7), **620-624** (soluciones del cap. 8: lib29, lib30, ej19).
@@ -322,6 +322,8 @@ Ejercicios: ver EJERCICIOS.md.
 | super()                          | (llamada a) super() | La única forma de llamar al constructor de la superclase desde un constructor. Si no se escribe, el compilador agrega `super();` sin argumentos. |
 | first statement                  | primera instrucción | `super()` tiene que ser la primera instrucción del constructor: la parte de la superclase se termina de construir antes que la de la subclase. Java 25 permite poner antes instrucciones que no usen el objeto. |
 | pop (off the stack)              | sacar (de la pila) | Cuando un método o constructor termina, su stack frame se saca de la pila y la ejecución vuelve al que quedó abajo. Lo contrario de push (apilar). |
+| super(arguments)                 | super con argumentos | `super(name);` llama al constructor de la superclase que recibe esos tipos (`Animal(String)`). Obligatorio si la superclase no tiene constructor sin argumentos. |
+| cannot be applied to given types | no se puede aplicar a los tipos dados | Error del compilador: llamaste a un método o constructor con argumentos que no coinciden con su firma (ej: el `super();` implícito cuando la superclase solo tiene `Animal(String)`). |
 
 ============================================================
 (SESIONES — desde la #86 en formato CORTO: 5-8 bullets, sin bloques
@@ -466,6 +468,16 @@ SESIÓN #127 — 2026-10-23 — `super()` va primero (pág. 677-679, 39%)
 - Ejercicios de la tanda: ninguno.
 - Chequeo: P1 BIEN (dio la analogía de los pisos y que la subclase depende de lo que hereda; impreciso: lo heredado sí existe, lo que pasa es que todavía no está inicializado). P2 MAL por 2ª vez seguida: dijo bien que el compilador agrega `super();` en la 1ª línea, pero respondió que compila. No compila: `Animal` solo tiene `Animal(String)`, no hay no-arg. Checklist: ToDo/crear-una-clase-java.md (Nivel 4).
 - PRÓXIMO PASO: pág. 680, lo que sigue al recuadro de Boop.
+
+SESIÓN #128 — 2026-11-30 — Constructores de la superclase con argumentos: `super(name)` (pág. 681-685, 39%)
+- 4 pantallazos (679, 681, 683, 685). La 679 (Boop) se repitió para retomar tras 5 semanas; 680, 682 y 684 cubiertas igual (la app avanza de a 2).
+- A `super()` se le pueden pasar argumentos: `super(name)` llama al constructor de la superclase cuyos parámetros coinciden (`Animal(String)`), igual que la sobrecarga. Sin eso no se podría extender una clase sin constructor no-arg.
+- Caso Animal/Hippo: `name` es `private` en Animal; Hippo hereda `getName()` pero no puede asignar `name`. La única puerta es `super(name)`: "manda el nombre hacia arriba" a la parte Animal del objeto (el objeto SÍ tiene la variable; el código de Hippo no la ve).
+- `Animal` es `abstract` y TIENE constructor: `abstract` prohíbe el `new`, no el constructor, que corre cada vez que se construye un Hippo.
+- Si Hippo no escribe `super(name)`, el compilador mete `super();`, busca `Animal()`, no existe → NO COMPILA (`constructor Animal in class Animal cannot be applied to given types`). Es el P2 que falló 2 veces en la #127.
+- MakeHippo: `new Hippo("Buffy")` + `h.getName()` imprime `Buffy`. Nota del profe: patrón de todos los días en las excepciones propias (`super(mensaje)`, cap. de excepciones).
+- Ejercicios de la tanda: ninguno.
+- PRÓXIMO PASO: pág. 687.
 
 # ============================================================
 # FORMATO DE CADA SESIÓN (referencia para Claude — copiar y llenar)

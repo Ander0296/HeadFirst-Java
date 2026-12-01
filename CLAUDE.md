@@ -81,7 +81,8 @@ Reglas que salen de eso:
    sesión: leerlo otra vez lo duplica y no aporta nada.
 5. Claude NO re-muestra páginas ya explicadas ni código ya mostrado en
    la sesión: lo referencia ("el ejemplo de la página 70").
-6. COMPRIMIR, NO TRANSCRIBIR (ver flujo por tanda, paso 2).
+6. TRADUCCIÓN FIEL, ESCRITA UNA SOLA VEZ: va al archivo del capítulo en
+   el vault; el chat NO la repite (ver flujo por tanda, pasos 2 y 3).
 
 ### El presupuesto NO recorta el aprendizaje — REGLA PERMANENTE
 
@@ -104,7 +105,7 @@ busca):
   lado de cada cita en inglés (esas no se negocian nunca).
 
 SÍ se recorta (es desperdicio puro, no enseña nada):
-- Transcribir el libro en vez de explicarlo.
+- Escribir la traducción dos veces (archivo + chat).
 - Re-mostrar páginas o código ya mostrados en la sesión.
 - Reescribir archivos completos para agregar dos líneas.
 - Arrastrar material ya explicado en el contexto.
@@ -369,6 +370,10 @@ prolijidad es trabajo de Claude.
   - `20 Mapas/`: cuando un tema pasa de ~7 notas, Claude le crea su mapa
     (`Mapa - <Tema>.md`) e `Inicio.md` pasa a enlazar el mapa.
   - `90 Plantillas/Concepto.md`: el formato de toda nota.
+  - `50 Libro - Head First Java/`: la TRADUCCIÓN FIEL del libro, un
+    archivo por capítulo (la escribe `/tanda`, ver flujo paso 2). Es el
+    único lugar del vault con contenido del libro; las notas de
+    `10 Conceptos` pueden enlazar a una página: `[[Cap 09 - ...#Página 681]]`.
 - `/nota [ruta]` (sin ruta = toda la Bandeja). Claude:
   1. Lee SOLO los borradores, `Inicio.md` y las notas existentes que
      necesite para no duplicar (las busca con rg por nombre y alias).
@@ -428,28 +433,32 @@ prolijidad es trabajo de Claude.
    PROHIBIDO acumular números de página sueltos sin decir QUÉ falta: un
    número sin contenido no se puede triagear nunca, y termina siendo
    deuda falsa que se relee en cada sesión.
-2. "Traducción explicada" PÁGINA POR PÁGINA: anunciar SIEMPRE qué
-   página se está explicando — "PÁGINA 70:" usando el número visible
-   en el pantallazo (número de página o Ubicación de Kindle), o
-   "PANTALLAZO 2:" si no se ve ninguno — para que el usuario pueda ir
-   siguiendo el libro con la vista aunque no entienda el texto. De
-   cada página, transmitir en español TODO el contenido con palabras
-   propias, reordenado para un novato, sin saltarse ningún concepto.
-   NO es traducción literal palabra por palabra: es una explicación
-   completa con ejemplos propios.
-   COMPRIMIR, NO TRANSCRIBIR: Head First repite la misma idea a
-   propósito, con chistes, viñetas, recaps y "there are no dumb
-   questions" (no hay preguntas tontas). Claude explica cada concepto
-   UNA vez y bien, y cuando una página repite algo ya explicado lo dice
-   en una línea ("esta página vuelve sobre lo mismo con otro ejemplo").
-   El libro sigue estando ahí para leerlo: el valor que agrega Claude es
-   entenderlo, no reescribirlo.
-3. Mostrar el código clave EN EL CHAT con comentario // en las líneas
-   que ENSEÑAN algo: sintaxis nueva, una decisión, un lugar donde se
-   suele equivocar. No comentar lo obvio ni lo ya explicado en sesiones
-   anteriores (`public static void main` no necesita comentario en la
-   sesión #30). Si aparece sintaxis o una base no vista, FRENAR y
-   explicarla primero.
+2. TRADUCCIÓN FIEL al archivo del capítulo (decisión del usuario,
+   2026-11-30: el resumen "con palabras propias" perdía demasiado).
+   Vive en el vault, FUERA del repo (copyright):
+   `~/Documents/Java/50 Libro - Head First Java/Cap NN - <título en
+   español>.md`. Se agrega al final; capítulo nuevo = archivo nuevo +
+   su enlace en `Inicio.md`. Por cada página, en orden:
+   - `## Página X` (el número visible; "Pantallazo N" si no se ve),
+     para que el usuario siga el libro con la vista.
+   - Traducción LITERAL y COMPLETA al español: títulos, texto,
+     anotaciones a mano (`✍️ *Nota a mano:*`), epígrafes, chistes,
+     "there are no dumb questions" (no hay preguntas tontas)... Nada se
+     saltea ni se resume. Términos técnicos clave también en inglés
+     entre paréntesis. Sin el texto original en inglés.
+   - El código IDÉNTICO al libro, en bloque ```java.
+   - Lo de Claude va SEPARADO del libro, en callouts
+     `> [!tip] 🧑‍🏫 Del profe`: imprecisiones del libro, la base que
+     falta, analogías, referencias culturales explicadas, uso real y
+     entrevistas, Java moderno, y si el tema es 80% o 20%.
+   - Página ya traducida (pantallazo repetido): una línea que lo diga.
+   - Páginas de SOLUCIONES de ejercicios sin entregar: NO se traducen
+     (spoiler); se traducen al corregir la entrega.
+3. En el CHAT no se repite la traducción (se pagaría dos veces): qué
+   páginas quedaron en el archivo, los puntos clave de la tanda (una
+   línea cada uno), el código solo si hace falta para un punto, y las
+   dudas. Si aparece sintaxis o una base no vista, FRENAR y explicarla
+   primero (en el chat y en un bloque del profe).
 4. Si la tanda trae ejercicios del libro: avisar cuáles son y dejar
    que el usuario los intente a mano (o registrarlos como pendientes),
    aplicando la regla de cierre (ruta + comando de entrega relleno).
@@ -757,6 +766,8 @@ Si algo de eso hace falta, se explica y se espera la decisión.
   cada sesión, así que va corto
 - EJERCICIOS-ARCHIVO.md → ejercicios completados y repasos cumplidos con
   su corrección completa. NO se lee al inicio: solo consulta puntual
+- Traducción fiel del libro → en el vault (`~/Documents/Java/50 Libro -
+  Head First Java/`), NUNCA dentro de este repo (ver flujo, paso 2)
 - paginas/ → material del libro de la tanda actual: .md con el texto
   copiado (formato preferido) o pantallazos cuando no hay texto. Input
   del usuario, NO subir a git: el repo es público y el libro tiene
