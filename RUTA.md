@@ -40,10 +40,16 @@ caps. 1-6 salieron firmes y lo que lo hace sentir perdido son los 7-9):
    que se cayeron (polimorfismo + `getClass()`, cast hacia abajo, clase
    abstracta vs. interface, por qué una sola `extends`) y el usuario
    trae solo esos. Tandas chicas; ejercicios del libro en el chat.
-   Tramos hechos: —
-4. [ ] Volver al cap. 9 en la pág. 687. El encadenamiento de
-   constructores se refuerza ahí (`super(name)` es la misma idea); si
-   sigue flojo, releer el tramo de constructores del cap. 9.
+   Elegida la selectiva (no el cap. 7 entero) el 2026-11-30, java-s156:
+   ~100 pág. (~19 tandas) contra ~150 (~28). Si un tramo se apoya en una
+   página salteada, se agrega en el momento. TRAMOS (marcar al terminar):
+   - [x] T1 pág. 493-500: qué método corre; compilador vs. JVM (Ses. #90-91) → Sesión #129, 30/11
+   - [ ] T2 pág. 514-520: polimorfismo, arreglos y argumentos (#94-95)
+   - [ ] T3 pág. 541-557: clases y métodos abstractos (#100-102)
+   - [ ] T4 pág. 565-591: Object, `getClass()`, cast hacia abajo (#104-109)
+   - [ ] T5 pág. 591-609: herencia múltiple, interfaces, cuándo cada una (#110-112)
+   - [ ] T6 pág. 662-685: encadenamiento de constructores y `super()` (#124-128)
+4. [ ] Volver al cap. 9 en la pág. 687, directo después del T6.
 5. [ ] Repaso de los caps. 1-6 con el vault, RÁPIDO y opcional
    (intercalado cuando no haya tanda): Claude da la lista de conceptos,
    el usuario escribe de memoria en `00 Bandeja`, `/nota` corrige. El

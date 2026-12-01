@@ -650,3 +650,7 @@ public Boop(int i) { super(); size = i; }
 s128 — super con argumentos:
 public Hippo(String name) { super(name); }
 Una clase abstracta tiene constructor: corre cada vez que se crea una subclase.
+
+s129 — compilador vs. JVM (relectura):
+Animal a = new Wolf(); a.makeNoise(); corre la versión de Wolf.
+El compilador mira la referencia; la JVM mira el objeto real.

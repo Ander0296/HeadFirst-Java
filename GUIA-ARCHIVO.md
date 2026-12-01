@@ -1,4 +1,4 @@
-# GUÍA-ARCHIVO: HEAD FIRST JAVA — sesiones históricas (#01 a #55)
+# GUÍA-ARCHIVO: HEAD FIRST JAVA — sesiones históricas (#01 a #123)
 
 Archivo de consulta OCASIONAL — NO se lee al inicio de sesión.
 Contiene las sesiones completas en el formato largo original (con
@@ -3042,3 +3042,101 @@ SESIÓN #114 — 2026-10-06 — Pool Puzzle del cap. 8 (pág. 618-620, 35%)
 - Pág. 620 (segunda mitad) en adelante: soluciones del cap. 8 = SPOILER, sin explicar.
 - Chequeo: P1 BIEN y más fino que la pregunta (el arreglo ES un objeto; cero Pet, casillas null). P2 a medias: "lo decide la JVM" bien, pero dijo que imprime Animal (es `class Dog`: la JVM mira el OBJETO). Mismo error que el repaso compilador vs. JVM r2.
 - PRÓXIMO PASO: capítulo 9 (saltear las soluciones del cap. 8).
+
+
+SESIÓN #115 — 2026-10-06 — Portada del cap. 9 (pág. 621-625, 36%)
+- Pág. 621-624: soluciones del cap. 8 (What's the Picture?, What's the Declaration? y el Pool Puzzle Of76) = SPOILER, se vieron pero NO se explicaron.
+- Pág. 625: portada del capítulo 9, "Life and Death of an Object: Constructors and Garbage Collection" (Vida y muerte de un objeto: constructores y recolección de basura). Es un chiste sobre un objeto que se llevó el garbage collector.
+- Tema del capítulo: cómo NACE un objeto (constructor) y cómo MUERE (cuando ya nada lo referencia, el garbage collector libera su memoria).
+- Ejercicios de la tanda: ninguno.
+- Chequeo: P1 BIEN con porqué (única referencia → elegible para el GC). P2 buena intuición ("Dog() es como un método") pero invirtió los roles: `new` reserva la memoria en el heap; `Dog()` llama al CONSTRUCTOR, que inicializa el objeto.
+- PRÓXIMO PASO: pág. 626 (el cap. 9 trae mucho texto: conviene pegarlo como TEXTO en paginas/).
+
+SESIÓN #116 — 2026-10-06 — El stack y el heap: dónde vive cada cosa (pág. 626-630, 36%)
+- Ciclo de vida: el programador decide cuándo CONSTRUIR un objeto; no lo destruye, lo ABANDONA, y el garbage collector recupera su memoria.
+- La JVM le pide un bloque de memoria al sistema operativo al arrancar; casi nunca se decide cuánto (NOTA DEL PROFE: en el trabajo se ajusta con `-Xmx`).
+- Dos zonas que importan: el HEAP (todos los objetos) y el STACK (las llamadas a métodos en curso y sus variables locales). Dibujo: `main()` abajo, `doStuff()` encima, `go()` arriba = el que corre ahora.
+- Instance variable: declarada en la clase, fuera de todo método; vive DENTRO del objeto (o sea, en el heap). Ej.: `int size;` en `Duck`.
+- Variable local (también "stack variable"): declarada dentro de un método, INCLUIDOS los parámetros; vive solo hasta la llave de cierre del método.
+- Ejercicios de la tanda: ninguno.
+- Chequeo: 2/2 BIEN con porqué (go() corre, main() fue primero: lo último que entra es lo primero que sale; size en el heap, speed y laps locales en el stack).
+- PRÓXIMO PASO: pág. 631 (conviene traerla como TEXTO).
+
+SESIÓN #117 — 2026-10-06 — La pila de llamadas paso a paso (pág. 631-633, 36%)
+- Llamar a un método APILA (push) un stack frame: guarda la línea que se está ejecutando y los valores de todas sus variables locales (parámetros incluidos).
+- El frame de arriba es SIEMPRE el método que se está ejecutando; un método sigue en la pila hasta su llave de cierre.
+- Escenario: doStuff() (b) → go(int x) (x, z) → crazy() (c): la pila crece de abajo hacia arriba.
+- Al terminar crazy(), su frame se DESAPILA (pop) con su variable c, y go() sigue en la línea SIGUIENTE a la llamada.
+- Por ahora hay una sola pila; más adelante el libro agrega más.
+- Nota del profe: la pila es lo que se imprime en un stack trace (las líneas `at ...` de una excepción), y una recursión sin fin la llena hasta `StackOverflowError`.
+- Ejercicios de la tanda: ninguno.
+- Chequeo: P1 a medias (c desaparece con su método, bien; pero "sigue en go()" sin decir que es en la línea SIGUIENTE a la llamada, no desde el principio). P2 BIEN: queda solo doStuff() con b.
+- PRÓXIMO PASO: pág. 634.
+
+SESIÓN #118 — 2026-10-07 — Referencias locales y variables de instancia en memoria (pág. 634-638, 36%)
+- Una variable de referencia LOCAL (`Duck d = new Duck();` dentro de un método) va al stack, en el frame de su método: solo el control remoto, nunca el objeto.
+- TODO objeto vive en el heap, siempre: no importa si la referencia es local o de instancia, ni dónde se creó.
+- Las variables de instancia viven en el heap, DENTRO del objeto al que pertenecen: `new` reserva espacio para todas ellas.
+- Primitivas de instancia: el espacio lo fija el TIPO, no el valor (un int ocupa 32 bits valga 32 o 32.000.000; un long, 64).
+- Referencia de instancia (CellPhone TIENE-UNA Antenna): adentro del objeto solo entra el control remoto, no la Antenna.
+- `private Antenna ant;` crea solo la referencia (queda en `null`); el objeto Antenna recién existe con `= new Antenna();`.
+- Por qué importa: alcance de variables, creación de objetos, memoria, threads y excepciones se apoyan en esto.
+- Ejercicios de la tanda: ninguno. Numeración 635 → 638: cubierto igual (el texto de la 635 y los dibujos de la 638 son continuos).
+- Chequeo: 2/2 BIEN. P1: c al stack, objeto al heap, y sin que se lo pidieran lo conectó con el GC (al salir el frame el objeto queda sin referencia → elegible). P2: un objeto, ant null (no nombró que ese objeto es el CellPhone).
+- PRÓXIMO PASO: pág. 639.
+
+SESIÓN #119 — 2026-10-07 — El milagro de crear un objeto: el constructor (pág. 639-642, 37%)
+- Pág. 639 (arriba): cierre de la #118 — `private Antenna ant = new Antenna();` ya deja el objeto Antenna creado y la referencia apuntándolo.
+- Los 3 pasos: declarar la referencia (`Duck myDuck`), crear el objeto (`new Duck()`) y enlazarlos (`=`). El paso 2 es "el milagro".
+- `Duck()` NO es un método: es el CONSTRUCTOR, el código que corre al instanciar. `new` reserva la memoria; el constructor la inicializa.
+- La única forma de llamar a un constructor desde AFUERA de otro constructor es `new` + nombre de la clase.
+- Toda clase tiene constructor: si no escribís ninguno, el compilador agrega el default `public Duck() { }`.
+- Diferencia con un método: se llama IGUAL que la clase (obligatorio) y NO tiene tipo de retorno (ni siquiera `void`).
+- Nota del profe: `public void Duck() { }` compila, pero es un MÉTODO que se llama como la clase, no un constructor. Trampa clásica de entrevista.
+- Ejercicios de la tanda: ninguno. Pág. 641: cubierto igual (la app salta de a 2; 640 → 642 es continuo).
+- Chequeo: P1 BIEN (new reserva, el constructor inicializa: el error invertido de la #115 quedó corregido). P2a A MEDIAS: "compila" con los 4 pasos, pero sin el porqué (el compilador agrega el default constructor). P2b BIEN: con void es método, solo corre si se lo llama.
+- PRÓXIMO PASO: pág. 643.
+
+SESIÓN #120 — 2026-10-07 — Para qué sirve el constructor: inicializar el estado (pág. 643-647, 37%)
+- El constructor corre ANTES de que el objeto quede enlazado a la referencia: es la chance de "meterse en el medio del `new`" y dejar el objeto listo para usar.
+- Uso principal: inicializar el ESTADO (darles valor a las instance variables), ej. `size = 34;` dentro de `Duck()`.
+- Problema de inicializar con setter: entre `new Duck()` y `d.setSize(42)` el pato existe SIN tamaño (en realidad con `0`, el valor por defecto) y el usuario de la clase tiene que SABER que crearlo lleva dos pasos.
+- Valores por defecto de las instance variables: `0`/`0.0` numéricos, `false` boolean, `null` referencias.
+- Hay que escribir un constructor propio cuando hace falta código para dejar el objeto listo (y por un motivo de la superclase que viene en unas páginas).
+- Los constructores NO se heredan. `public void Duck() { }` compila pero es un método (con tipo de retorno) y además rompe la convención (métodos en minúscula): no hacerlo.
+- Ejercicios de la tanda: lib31 Sharpen "constructor de Car" (pendiente). Pág. 646: cubierto igual (645 anuncia el código que muestra la 647).
+- Chequeo: P1 BIEN el orden (constructor antes del `=`); el porqué lo bajó a NullPointerException, se ajustó a "nunca queda visible un objeto a medio armar". P2 BIEN: compila, corre e imprime 0 (error silencioso).
+- PRÓXIMO PASO: pág. 648, "Using the constructor to initialize important Duck state" (usar el constructor para inicializar el estado importante del Duck).
+
+SESIÓN #121 — 2026-10-07 — Constructor con argumentos y el problema del valor por defecto (pág. 648-652, 37%)
+- Si un objeto no debe usarse hasta tener cierto estado, que nadie obtenga la referencia antes: el lugar para inicializar es el CONSTRUCTOR, y para eso se le ponen parámetros.
+- `public Duck(int duckSize) { size = duckSize; }` + `new Duck(42)`: crear el pato y darle tamaño en UNA sola instrucción. El argumento de `new Duck(42)` viaja al parámetro del constructor, igual que en un método.
+- Salida del ejemplo: `Quack` y `size is 42` (el constructor imprime antes y después de asignar).
+- Nuevo problema: con un único constructor con parámetro, quien no sabe el tamaño NO puede crear un Duck (sin el int no compila: mismas reglas que un método).
+- Parche "feo": usar `0` como código para "dame el tamaño por defecto" (27). Malo porque hay que CONOCER ese protocolo y no se distingue un 0 real de un "no sé".
+- Lo que viene: tener DOS constructores (uno sin argumentos = no-arg, otro con el tamaño).
+- Ejercicios de la tanda: ninguno. Pág. 648 y 650: cubierto igual (la app salta de a 2).
+- Chequeo: P1 BIEN (sin no-arg, `new Duck()` no compila). P2 A MEDIAS: "no distingue un 0 real" bien; la otra razón la confundió con el error silencioso del setter (#120). Es que hay que CONOCER el código secreto del 0, y con parámetro obligatorio no se puede olvidar el tamaño.
+- PRÓXIMO PASO: pág. 653, la solución con dos constructores (no-arg + con argumento).
+
+SESIÓN #122 — 2026-10-07 — Constructores sobrecargados (pág. 653-657, 37%)
+- Solución al parche del 0: DOS constructores en `Duck2` — `Duck2()` pone 27 por defecto y `Duck2(int duckSize)` usa el dato. El `new` elige cuál corre por lo que va entre paréntesis.
+- Más de un constructor en una clase = constructores SOBRECARGADOS (overloaded). No confundir con sobrescritura (overriding, cap. 7).
+- El compilador escribe el default constructor SOLO si no escribiste NINGUNO. Si escribiste uno con argumentos y querés también el no-arg, lo escribís vos.
+- Cada constructor necesita una lista de argumentos distinta: cuentan el TIPO y el ORDEN, no el nombre del parámetro. `(boolean, int)` y `(int, boolean)` son distintos; `(int size)` y `(int weight)` NO compilan juntos.
+- Bullet points: valores por defecto de instance variables 0 / 0.0 / false / null; "poné un no-arg si podés".
+- Nota del profe: no-arg solo si el valor por defecto tiene sentido real (27 sí, un 0 inventado no). Semilla: encadenar con `this(27)`, más adelante en el capítulo.
+- Ejercicios de la tanda: Sharpen "Yours to solve" (unir cada `new Duck()` con su constructor) arranca en la pág. 657; el enunciado está en la 658 → arranque en la próxima tanda. Pág. 655: cubierto igual.
+- Chequeo: 2/2 BIEN (`Cat(String name)` + `Cat(String color)` no compila: misma lista; `new Mushroom(5, true)` → `(int size, boolean isMagic)` por tipo y orden).
+- PRÓXIMO PASO: pág. 658, el Sharpen de los constructores de Duck.
+
+SESIÓN #123 — 2026-10-07 — Sharpen de Duck, el caso Color y el nanorepaso de constructores (pág. 658-661, 38%)
+- Sharpen "Yours to solve": unir cada `new Duck(...)` con uno de los 5 constructores → arranque lib32 (sin resolver en el chat). Pág. 658: cubierto igual (enunciado ya conocido).
+- Hay clases donde un no-arg NO tiene sentido: `java.awt.Color` exige el color (`new Color(3, 45, 200)`, valores RGB); `new Color()` no compila.
+- Mensaje del libro: `cannot resolve symbol: constructor Color()`. Nota del profe: el javac actual dice `cannot find symbol` o `no suitable constructor found for Color(no arguments)`.
+- Regla de diseño: no-arg solo si existe un valor por defecto honesto; si no, obligar el dato es lo correcto.
+- Nanorepaso: (1) el constructor corre con `new`; (2) mismo nombre que la clase y SIN tipo de retorno; (3) sin ninguno, el compilador pone un default no-arg; (4) varios con listas distintas = sobrecargados.
+- Ejercicios de la tanda: lib32 pendiente.
+- Chequeo: 2/2 BIEN (Ticket sin no-arg: no compila, y un asiento por defecto duplicaría asientos; `public void Duck()` no es constructor por el tipo de retorno). Vocabulario: dijo "clases" por "objetos".
+- PRÓXIMO PASO: pág. 662.
+

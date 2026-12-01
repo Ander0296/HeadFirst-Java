@@ -8,9 +8,9 @@ Ejercicios: ver EJERCICIOS.md.
 ## INICIO RÁPIDO
 
 - Última página: 685 de 1629 (42%) — cap. 9, `super(name)`: constructor de la superclase con argumentos (Sesión #128). **Próximo: pág. 687** (la pantalla que sigue a la de MakeHippo/"Buffy"). Se lee en la app de Android: número de página ABAJO A LA IZQUIERDA; salta de a 2 por pantalla sin perder contenido. ⚠ `paginas/` es la carpeta de TODAS las capturas del sistema: la tanda son las más nuevas, a pantalla completa (1918x1078) y sacadas seguidas. Deuda de páginas: PENDIENTES.md.
-- Última sesión: **Sesión #128** (tanda de 4 pantallazos, 2026-11-30: pág. 681-685, `super(name)`; la 679 vino repetida).
-- PRÓXIMA SESIÓN: `/rename java-s156` (sale SIEMPRE de esta línea, NO se calcula: es un contador distinto al de las tandas. La última fue java-s155 (30/11): borrón de deuda + examen diagnóstico caps. 1-9, sin tanda.) ⚠ AVISAR EN EL ARRANQUE: el 30/11 (java-s154) el vault se MUDÓ a `~/Documents/Java` (bóveda "Java", elección del usuario) y se armó de nuevo en el otro PC; manda esa copia. En el PC de java-s153 queda la vieja en `~/Proyectos/Java-Notas`: rescatar notas propias si hay, quitarla de Obsidian, borrarla y conectar la bóveda remota en `~/Documents/Java` (ToDo/configurar-vault-java.md, paso 2).
-- **PLAN DE REGRESO** (RUTA.md, desde 30/11; NO se reinicia el libro). 1. borrón ✅ → 2. diagnóstico ✅ (30/11; flojos: caps. 5, 7-8, 9) → REORDENADO (decisión del usuario): Próximo paso: **3. relectura SELECTIVA de los caps. 7 y 8** (Claude arma los rangos de páginas de lo que se cayó) → 4. volver al cap. 9 en la pág. 687 → 5. repaso rápido de los caps. 1-6 con el vault (cap. 5 primero). Reforma "práctica liviana" (CLAUDE.md): tanda primero, ejercicios del libro en el chat, un programa por capítulo, repasos solo de lo que sale mal, tope de 3 cosas abiertas.
+- Última sesión: **Sesión #129** (relectura T1, 7 pantallazos, 2026-11-30: pág. 493-500, qué método corre y compilador vs. JVM). La #128 fue la última tanda NUEVA (pág. 681-685).
+- PRÓXIMA SESIÓN: `/rename java-s157` (sale SIEMPRE de esta línea, NO se calcula: es un contador distinto al de las tandas. La última fue java-s156 (30/11): elección de la relectura selectiva + tramo T1, Sesión #129.)
+- **PLAN DE REGRESO** (RUTA.md, desde 30/11; NO se reinicia el libro). 1. borrón ✅ → 2. diagnóstico ✅ (30/11; flojos: caps. 5, 7-8, 9) → REORDENADO (decisión del usuario): Próximo paso: **3. relectura SELECTIVA de los caps. 7 y 8**, 6 tramos en RUTA.md (T1 ✅; **próximo T2 = pág. 514-520**) → 4. volver al cap. 9 en la pág. 687 → 5. repaso rápido de los caps. 1-6 con el vault (cap. 5 primero). Reforma "práctica liviana" (CLAUDE.md): tanda primero, ejercicios del libro en el chat, un programa por capítulo, repasos solo de lo que sale mal, tope de 3 cosas abiertas.
 - Abierto: ej20 + 2 repasos al 03/12 (3 de 3, tope LLENO). Errores a vigilar: llamar "cast" a `parseInt`, olvidar el `super()` invisible (salida A-D-P, no solo P), media consigna, "no se ejecuta" cuando revienta, no nombrar la excepción, "lista" por arreglo, hardcodear en vez de `.length`, no EVALUAR la condición con el valor real (ToDo/entregar-un-ejercicio.md).
 - SPOILERS leídos y NO explicados (retomar solo al entregarse cada ejercicio): pág. 197-199, 257, 260-263 (próximo triage; el resto se dio de baja el 30/11).
 - Último triage (`/pendientes`): **2026-11-30** — BORRÓN (plan de regreso): bajas de 15 repasos, 6 ejercicios, el Ready-Bake de GameHelper y 4 grupos de spoilers (ver PENDIENTES.md). PENDIENTES.md: vacío. Ritmo real: **5,35 pág./tanda** (128 tandas, pág. 685) → faltan **~177 tandas** (~118 con TEXTO). Del 19/10 al 30/11: solo 2 tandas.
@@ -324,108 +324,13 @@ Ejercicios: ver EJERCICIOS.md.
 | pop (off the stack)              | sacar (de la pila) | Cuando un método o constructor termina, su stack frame se saca de la pila y la ejecución vuelve al que quedó abajo. Lo contrario de push (apilar). |
 | super(arguments)                 | super con argumentos | `super(name);` llama al constructor de la superclase que recibe esos tipos (`Animal(String)`). Obligatorio si la superclase no tiene constructor sin argumentos. |
 | cannot be applied to given types | no se puede aplicar a los tipos dados | Error del compilador: llamaste a un método o constructor con argumentos que no coinciden con su firma (ej: el `super();` implícito cuando la superclase solo tiene `Animal(String)`). |
+| dynamic method dispatch (dynamic binding) | despacho dinámico (enlace dinámico) | Cómo decide Java qué método sobrescrito corre: el compilador solo verifica que el tipo de la REFERENCIA tenga el método; al ejecutar, la JVM busca desde la clase del OBJETO real hacia arriba ("gana la más baja"). |
 
 ============================================================
 (SESIONES — desde la #86 en formato CORTO: 5-8 bullets, sin bloques
-de código, máximo ~15 líneas por sesión. Las sesiones #01 a #111 están
+de código, máximo ~15 líneas por sesión. Las sesiones #01 a #123 están
 en GUIA-ARCHIVO.md.)
 ============================================================
-
-SESIÓN #115 — 2026-10-06 — Portada del cap. 9 (pág. 621-625, 36%)
-- Pág. 621-624: soluciones del cap. 8 (What's the Picture?, What's the Declaration? y el Pool Puzzle Of76) = SPOILER, se vieron pero NO se explicaron.
-- Pág. 625: portada del capítulo 9, "Life and Death of an Object: Constructors and Garbage Collection" (Vida y muerte de un objeto: constructores y recolección de basura). Es un chiste sobre un objeto que se llevó el garbage collector.
-- Tema del capítulo: cómo NACE un objeto (constructor) y cómo MUERE (cuando ya nada lo referencia, el garbage collector libera su memoria).
-- Ejercicios de la tanda: ninguno.
-- Chequeo: P1 BIEN con porqué (única referencia → elegible para el GC). P2 buena intuición ("Dog() es como un método") pero invirtió los roles: `new` reserva la memoria en el heap; `Dog()` llama al CONSTRUCTOR, que inicializa el objeto.
-- PRÓXIMO PASO: pág. 626 (el cap. 9 trae mucho texto: conviene pegarlo como TEXTO en paginas/).
-
-SESIÓN #116 — 2026-10-06 — El stack y el heap: dónde vive cada cosa (pág. 626-630, 36%)
-- Ciclo de vida: el programador decide cuándo CONSTRUIR un objeto; no lo destruye, lo ABANDONA, y el garbage collector recupera su memoria.
-- La JVM le pide un bloque de memoria al sistema operativo al arrancar; casi nunca se decide cuánto (NOTA DEL PROFE: en el trabajo se ajusta con `-Xmx`).
-- Dos zonas que importan: el HEAP (todos los objetos) y el STACK (las llamadas a métodos en curso y sus variables locales). Dibujo: `main()` abajo, `doStuff()` encima, `go()` arriba = el que corre ahora.
-- Instance variable: declarada en la clase, fuera de todo método; vive DENTRO del objeto (o sea, en el heap). Ej.: `int size;` en `Duck`.
-- Variable local (también "stack variable"): declarada dentro de un método, INCLUIDOS los parámetros; vive solo hasta la llave de cierre del método.
-- Ejercicios de la tanda: ninguno.
-- Chequeo: 2/2 BIEN con porqué (go() corre, main() fue primero: lo último que entra es lo primero que sale; size en el heap, speed y laps locales en el stack).
-- PRÓXIMO PASO: pág. 631 (conviene traerla como TEXTO).
-
-SESIÓN #117 — 2026-10-06 — La pila de llamadas paso a paso (pág. 631-633, 36%)
-- Llamar a un método APILA (push) un stack frame: guarda la línea que se está ejecutando y los valores de todas sus variables locales (parámetros incluidos).
-- El frame de arriba es SIEMPRE el método que se está ejecutando; un método sigue en la pila hasta su llave de cierre.
-- Escenario: doStuff() (b) → go(int x) (x, z) → crazy() (c): la pila crece de abajo hacia arriba.
-- Al terminar crazy(), su frame se DESAPILA (pop) con su variable c, y go() sigue en la línea SIGUIENTE a la llamada.
-- Por ahora hay una sola pila; más adelante el libro agrega más.
-- Nota del profe: la pila es lo que se imprime en un stack trace (las líneas `at ...` de una excepción), y una recursión sin fin la llena hasta `StackOverflowError`.
-- Ejercicios de la tanda: ninguno.
-- Chequeo: P1 a medias (c desaparece con su método, bien; pero "sigue en go()" sin decir que es en la línea SIGUIENTE a la llamada, no desde el principio). P2 BIEN: queda solo doStuff() con b.
-- PRÓXIMO PASO: pág. 634.
-
-SESIÓN #118 — 2026-10-07 — Referencias locales y variables de instancia en memoria (pág. 634-638, 36%)
-- Una variable de referencia LOCAL (`Duck d = new Duck();` dentro de un método) va al stack, en el frame de su método: solo el control remoto, nunca el objeto.
-- TODO objeto vive en el heap, siempre: no importa si la referencia es local o de instancia, ni dónde se creó.
-- Las variables de instancia viven en el heap, DENTRO del objeto al que pertenecen: `new` reserva espacio para todas ellas.
-- Primitivas de instancia: el espacio lo fija el TIPO, no el valor (un int ocupa 32 bits valga 32 o 32.000.000; un long, 64).
-- Referencia de instancia (CellPhone TIENE-UNA Antenna): adentro del objeto solo entra el control remoto, no la Antenna.
-- `private Antenna ant;` crea solo la referencia (queda en `null`); el objeto Antenna recién existe con `= new Antenna();`.
-- Por qué importa: alcance de variables, creación de objetos, memoria, threads y excepciones se apoyan en esto.
-- Ejercicios de la tanda: ninguno. Numeración 635 → 638: cubierto igual (el texto de la 635 y los dibujos de la 638 son continuos).
-- Chequeo: 2/2 BIEN. P1: c al stack, objeto al heap, y sin que se lo pidieran lo conectó con el GC (al salir el frame el objeto queda sin referencia → elegible). P2: un objeto, ant null (no nombró que ese objeto es el CellPhone).
-- PRÓXIMO PASO: pág. 639.
-
-SESIÓN #119 — 2026-10-07 — El milagro de crear un objeto: el constructor (pág. 639-642, 37%)
-- Pág. 639 (arriba): cierre de la #118 — `private Antenna ant = new Antenna();` ya deja el objeto Antenna creado y la referencia apuntándolo.
-- Los 3 pasos: declarar la referencia (`Duck myDuck`), crear el objeto (`new Duck()`) y enlazarlos (`=`). El paso 2 es "el milagro".
-- `Duck()` NO es un método: es el CONSTRUCTOR, el código que corre al instanciar. `new` reserva la memoria; el constructor la inicializa.
-- La única forma de llamar a un constructor desde AFUERA de otro constructor es `new` + nombre de la clase.
-- Toda clase tiene constructor: si no escribís ninguno, el compilador agrega el default `public Duck() { }`.
-- Diferencia con un método: se llama IGUAL que la clase (obligatorio) y NO tiene tipo de retorno (ni siquiera `void`).
-- Nota del profe: `public void Duck() { }` compila, pero es un MÉTODO que se llama como la clase, no un constructor. Trampa clásica de entrevista.
-- Ejercicios de la tanda: ninguno. Pág. 641: cubierto igual (la app salta de a 2; 640 → 642 es continuo).
-- Chequeo: P1 BIEN (new reserva, el constructor inicializa: el error invertido de la #115 quedó corregido). P2a A MEDIAS: "compila" con los 4 pasos, pero sin el porqué (el compilador agrega el default constructor). P2b BIEN: con void es método, solo corre si se lo llama.
-- PRÓXIMO PASO: pág. 643.
-
-SESIÓN #120 — 2026-10-07 — Para qué sirve el constructor: inicializar el estado (pág. 643-647, 37%)
-- El constructor corre ANTES de que el objeto quede enlazado a la referencia: es la chance de "meterse en el medio del `new`" y dejar el objeto listo para usar.
-- Uso principal: inicializar el ESTADO (darles valor a las instance variables), ej. `size = 34;` dentro de `Duck()`.
-- Problema de inicializar con setter: entre `new Duck()` y `d.setSize(42)` el pato existe SIN tamaño (en realidad con `0`, el valor por defecto) y el usuario de la clase tiene que SABER que crearlo lleva dos pasos.
-- Valores por defecto de las instance variables: `0`/`0.0` numéricos, `false` boolean, `null` referencias.
-- Hay que escribir un constructor propio cuando hace falta código para dejar el objeto listo (y por un motivo de la superclase que viene en unas páginas).
-- Los constructores NO se heredan. `public void Duck() { }` compila pero es un método (con tipo de retorno) y además rompe la convención (métodos en minúscula): no hacerlo.
-- Ejercicios de la tanda: lib31 Sharpen "constructor de Car" (pendiente). Pág. 646: cubierto igual (645 anuncia el código que muestra la 647).
-- Chequeo: P1 BIEN el orden (constructor antes del `=`); el porqué lo bajó a NullPointerException, se ajustó a "nunca queda visible un objeto a medio armar". P2 BIEN: compila, corre e imprime 0 (error silencioso).
-- PRÓXIMO PASO: pág. 648, "Using the constructor to initialize important Duck state" (usar el constructor para inicializar el estado importante del Duck).
-
-SESIÓN #121 — 2026-10-07 — Constructor con argumentos y el problema del valor por defecto (pág. 648-652, 37%)
-- Si un objeto no debe usarse hasta tener cierto estado, que nadie obtenga la referencia antes: el lugar para inicializar es el CONSTRUCTOR, y para eso se le ponen parámetros.
-- `public Duck(int duckSize) { size = duckSize; }` + `new Duck(42)`: crear el pato y darle tamaño en UNA sola instrucción. El argumento de `new Duck(42)` viaja al parámetro del constructor, igual que en un método.
-- Salida del ejemplo: `Quack` y `size is 42` (el constructor imprime antes y después de asignar).
-- Nuevo problema: con un único constructor con parámetro, quien no sabe el tamaño NO puede crear un Duck (sin el int no compila: mismas reglas que un método).
-- Parche "feo": usar `0` como código para "dame el tamaño por defecto" (27). Malo porque hay que CONOCER ese protocolo y no se distingue un 0 real de un "no sé".
-- Lo que viene: tener DOS constructores (uno sin argumentos = no-arg, otro con el tamaño).
-- Ejercicios de la tanda: ninguno. Pág. 648 y 650: cubierto igual (la app salta de a 2).
-- Chequeo: P1 BIEN (sin no-arg, `new Duck()` no compila). P2 A MEDIAS: "no distingue un 0 real" bien; la otra razón la confundió con el error silencioso del setter (#120). Es que hay que CONOCER el código secreto del 0, y con parámetro obligatorio no se puede olvidar el tamaño.
-- PRÓXIMO PASO: pág. 653, la solución con dos constructores (no-arg + con argumento).
-
-SESIÓN #122 — 2026-10-07 — Constructores sobrecargados (pág. 653-657, 37%)
-- Solución al parche del 0: DOS constructores en `Duck2` — `Duck2()` pone 27 por defecto y `Duck2(int duckSize)` usa el dato. El `new` elige cuál corre por lo que va entre paréntesis.
-- Más de un constructor en una clase = constructores SOBRECARGADOS (overloaded). No confundir con sobrescritura (overriding, cap. 7).
-- El compilador escribe el default constructor SOLO si no escribiste NINGUNO. Si escribiste uno con argumentos y querés también el no-arg, lo escribís vos.
-- Cada constructor necesita una lista de argumentos distinta: cuentan el TIPO y el ORDEN, no el nombre del parámetro. `(boolean, int)` y `(int, boolean)` son distintos; `(int size)` y `(int weight)` NO compilan juntos.
-- Bullet points: valores por defecto de instance variables 0 / 0.0 / false / null; "poné un no-arg si podés".
-- Nota del profe: no-arg solo si el valor por defecto tiene sentido real (27 sí, un 0 inventado no). Semilla: encadenar con `this(27)`, más adelante en el capítulo.
-- Ejercicios de la tanda: Sharpen "Yours to solve" (unir cada `new Duck()` con su constructor) arranca en la pág. 657; el enunciado está en la 658 → arranque en la próxima tanda. Pág. 655: cubierto igual.
-- Chequeo: 2/2 BIEN (`Cat(String name)` + `Cat(String color)` no compila: misma lista; `new Mushroom(5, true)` → `(int size, boolean isMagic)` por tipo y orden).
-- PRÓXIMO PASO: pág. 658, el Sharpen de los constructores de Duck.
-
-SESIÓN #123 — 2026-10-07 — Sharpen de Duck, el caso Color y el nanorepaso de constructores (pág. 658-661, 38%)
-- Sharpen "Yours to solve": unir cada `new Duck(...)` con uno de los 5 constructores → arranque lib32 (sin resolver en el chat). Pág. 658: cubierto igual (enunciado ya conocido).
-- Hay clases donde un no-arg NO tiene sentido: `java.awt.Color` exige el color (`new Color(3, 45, 200)`, valores RGB); `new Color()` no compila.
-- Mensaje del libro: `cannot resolve symbol: constructor Color()`. Nota del profe: el javac actual dice `cannot find symbol` o `no suitable constructor found for Color(no arguments)`.
-- Regla de diseño: no-arg solo si existe un valor por defecto honesto; si no, obligar el dato es lo correcto.
-- Nanorepaso: (1) el constructor corre con `new`; (2) mismo nombre que la clase y SIN tipo de retorno; (3) sin ninguno, el compilador pone un default no-arg; (4) varios con listas distintas = sobrecargados.
-- Ejercicios de la tanda: lib32 pendiente.
-- Chequeo: 2/2 BIEN (Ticket sin no-arg: no compila, y un asiento por defecto duplicaría asientos; `public void Duck()` no es constructor por el tipo de retorno). Vocabulario: dijo "clases" por "objetos".
-- PRÓXIMO PASO: pág. 662.
 
 SESIÓN #124 — 2026-10-07 — El objeto con capas y los constructores de la superclase (pág. 662-668, 38%)
 - Brain Power (queda abierto): al crear un Dog, ¿corre también el constructor de Canine? ¿Una superclase abstracta tiene constructor? Se responde en las próximas páginas.
@@ -478,6 +383,17 @@ SESIÓN #128 — 2026-11-30 — Constructores de la superclase con argumentos: `
 - MakeHippo: `new Hippo("Buffy")` + `h.getName()` imprime `Buffy`. Nota del profe: patrón de todos los días en las excepciones propias (`super(mensaje)`, cap. de excepciones).
 - Ejercicios de la tanda: ninguno.
 - PRÓXIMO PASO: pág. 687.
+
+SESIÓN #129 — 2026-11-30 — RELECTURA T1: qué método corre, compilador vs. JVM, ES-UN/TIENE-UN (pág. 493-500, 29%)
+- Relectura selectiva del plan de regreso (ya vista en las #90-91). 7 pantallazos; 497-499 cubiertas igual (el texto sigue sin cortes).
+- "Gana la más baja": la JVM busca el método empezando por la clase del OBJETO y sube por la jerarquía hasta encontrarlo (Wolf → Canine → Animal).
+- Dos momentos: el compilador mira la REFERENCIA ("¿se puede llamar?"); la JVM mira el OBJETO ("¿cuál versión corre?"). Por eso la JVM nunca se queda sin método, y `a.howl()` con `Animal a` no compila aunque el objeto sea un Wolf.
+- Nota del profe: `getClass()` devuelve la clase del objeto (`class Wolf`); despacho dinámico (dynamic dispatch), pregunta de entrevista. 80%.
+- Tabla y diagrama de herencia: arriba lo más abstracto (general), abajo lo más específico. Nota: el "---" de Clothing es en realidad `Object`.
+- Prueba ES-UN para decidir `extends`; si falla pero "X TIENE-UN Y" tiene sentido → variable de instancia (composición). "Favor composition over inheritance" (preferí la composición antes que la herencia).
+- Ejercicios de la tanda: Sharpen "Musician / Rock Star / Fan..." (pág. 496): no lo quiso hacer (opcional, no es deuda).
+- Chequeo: (b) `a.howl()` no compila, lo decide el compilador → BIEN. (a) razonamiento bien (sube de Wolf a Canine), pero dijo "la versión de Wolf" (es la de Canine) y no dijo quién decide (media consigna otra vez).
+- PRÓXIMO PASO: relectura T2, pág. 514-520.
 
 # ============================================================
 # FORMATO DE CADA SESIÓN (referencia para Claude — copiar y llenar)
