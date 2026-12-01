@@ -1,16 +1,18 @@
 ---
-description: Revisar una nota que escribí en mi vault de Java (Obsidian)
+description: Pasar mis borradores del vault de Java (Obsidian) a notas ordenadas
 ---
-Revisá esta nota de mi vault `~/Documents/Java`: $ARGUMENTS
+Procesá mis borradores del vault `~/Documents/Java`: $ARGUMENTS
+(Si no nombro ninguno, procesá TODO lo que haya en `00 Bandeja/`.)
 
-Aplicá la regla "Vault de Obsidian (Java-Notas)" de CLAUDE.md:
-1. Leé SOLO la nota que nombro (y, si hace falta para los enlaces, `Inicio.md`).
-2. CONTENIDO primero: ¿lo que dice de Java es correcto y completo? Errores
-   conceptuales, con el porqué.
-3. REDACCIÓN: cómo queda más clara (frase de "En una frase", ejemplo propio,
-   trampas). Mostrame la versión sugerida EN EL CHAT; la escribo yo.
-4. ENLACES: con qué notas existentes enlazarla, qué nota NUEVA conviene crear
-   (enlace pendiente) y en qué sección de `Inicio.md` va.
-5. OBSIDIAN: lo que haya que saber para hacerlo (propiedades, callouts,
-   enlaces, alias...).
-6. NO edites la nota (el candado lo bloquea). Cerrá con el bloque `▶ SIGUE`.
+Aplicá la regla "Vault de Obsidian" de CLAUDE.md, en orden:
+1. Leé SOLO los borradores, `Inicio.md` y las notas existentes que necesites
+   para no duplicar (buscalas con rg por nombre y alias).
+2. Corregí el contenido de Java y la ortografía.
+3. Dividí: una idea por nota. Si la idea ya tiene nota, completala.
+4. Escribí cada nota con `90 Plantillas/Concepto.md` en
+   `10 Conceptos/NN Tema/` (tema nuevo = carpeta + sección en `Inicio.md`).
+5. Enlazá: `Relacionado` de cada nota + su línea en `Inicio.md`. Si un tema
+   pasa de ~7 notas, armá su mapa en `20 Mapas/`.
+6. Borrá el borrador procesado de la Bandeja.
+7. En el CHAT: qué estaba mal en mi borrador y por qué (una línea por
+   error) y la lista de notas creadas o tocadas. Cerrá con el bloque `▶ SIGUE`.

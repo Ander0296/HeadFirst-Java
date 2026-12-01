@@ -13,9 +13,9 @@
 
 set -u
 
-# Documents/Java = el vault de Obsidian del usuario: Claude crea la
-# estructura (archivos nuevos), pero nunca edita una nota que ya existe.
-CARPETAS_PROTEGIDAS='/(ejercicios|diagramas|pruebas|Documents/Java)/'
+# El vault de Obsidian (~/Documents/Java) NO está acá a propósito: desde el
+# 2026-11-30 lo mantiene Claude (corrige, divide y archiva las notas).
+CARPETAS_PROTEGIDAS='/(ejercicios|diagramas|pruebas)/'
 
 entrada=$(cat)
 herramienta=$(printf '%s' "$entrada" | jq -r '.tool_name // empty')

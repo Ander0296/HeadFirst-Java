@@ -1,9 +1,9 @@
-# Configurar el vault de Obsidian `Java-Notas`
+# Configurar el vault de Obsidian "Java" (`~/Documents/Java`)
 
 El vault vive en `~/Documents/Java` (bóveda "Java"), la MISMA ruta en los dos PCs:
-`/nota` y el candado de Claude la buscan ahí. NO viaja por git: solo llega
-a otro PC con Obsidian Sync. Las notas las escribís vos; Claude las
-revisa con `/nota`.
+`/nota` la busca ahí. NO viaja por git: solo llega
+a otro PC con Obsidian Sync. Vos escribís borradores; Claude los corrige,
+los divide en notas y las ordena con `/nota`.
 
 ## 1. En el PC donde ya existe el vault
 
@@ -22,19 +22,17 @@ revisa con `/nota`.
 
 ## 3. Cada nota nueva
 
-- [ ] Escribila en `00 Bandeja` con la plantilla *Concepto*, de memoria y con tus palabras.
-- [ ] Una sola idea por nota (ej: "super() va primero"), no un capítulo entero.
-      Por qué: una nota con una sola idea se enlaza fácil; una con diez ideas no se enlaza con nada.
-- [ ] Llená "En una frase" antes que nada: si no sale en una frase, todavía no está clara.
-- [ ] Corré `/nota "00 Bandeja/<nombre>.md"` y corregí lo que diga Claude.
-- [ ] Cambiá `estado: revisada`, movela a `10 Conceptos` y enlazala en su sección de `Inicio.md`.
+- [ ] Escribí el borrador en `00 Bandeja`, DE MEMORIA (sin mirar la guía ni el libro): eso es lo que fija.
+      Por qué: copiar no entrena el recuerdo; intentar acordarte sí, aunque salga con errores.
+- [ ] Sin formato ni plantilla: como te salga, todas las ideas juntas si querés.
+- [ ] Corré `/nota` (procesa toda la Bandeja) y LEÉ en el chat qué estaba mal: ahí está el aprendizaje.
 
 ## Carpetas
 
 | Carpeta | Para qué |
 | --- | --- |
-| `Inicio.md` | Mapa principal: una sección por tema, con los enlaces a cada nota |
-| `00 Bandeja` | Borradores sin revisar |
-| `10 Conceptos` | Notas revisadas |
+| `Inicio.md` | Índice: una sección por tema, con el enlace a cada nota |
+| `00 Bandeja` | Tus borradores. Claude la deja vacía al procesar |
+| `10 Conceptos/NN Tema` | Las notas, una subcarpeta por tema (mismo orden que `Inicio.md`) |
 | `20 Mapas` | Mapa propio de un tema cuando junta ~7 notas |
-| `90 Plantillas` | La plantilla *Concepto* |
+| `90 Plantillas` | La plantilla *Concepto* (la usa Claude) |

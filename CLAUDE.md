@@ -350,27 +350,51 @@ DÓNDE APUNTARLOS: cuando un ejercicio o un repaso toca un tema que ya
 tiene checklist, el archivo de arranque lo menciona al lado del
 puntero "Si te trabás" (ej: "Checklist: ToDo/crear-una-clase-java.md").
 
-### Vault de Obsidian (Java-Notas) — REGLA PERMANENTE
+### Vault de Obsidian (bóveda "Java") — REGLA PERMANENTE
 
-Decidido por el usuario el 2026-11-20: un vault de Obsidian propio para
-Java, su "segundo cerebro" de lo aprendido.
-- Vive en `~/Documents/Java` (bóveda "Java" en Obsidian; ruta elegida
-  por el usuario el 2026-11-30, igual en los dos PCs), FUERA de este repo (este repo es
-  público; el vault no usa git, lo sincroniza Obsidian Sync si el usuario
-  lo activa). Este repo nunca copia sus notas.
-- Claude creó SOLO la estructura (carpetas, `Inicio.md` y la plantilla
-  `90 Plantillas/Concepto.md`). Las notas las escribe el usuario al 100%,
-  de memoria y con sus palabras (recuerdo activo: no se copian de la
-  guía). El candado bloquea editar cualquier archivo que ya exista ahí.
-- `/nota <ruta>`: Claude lee SOLO esa nota y corrige en el chat:
-  contenido Java, redacción, enlaces (existentes, pendientes, sección de
-  `Inicio.md`) y lo que haga falta de Obsidian. Nunca lee el vault
-  entero "para ver".
-- Flujo: 00 Bandeja (borrador) → `/nota` → el usuario corrige, pone
-  `estado: revisada` y la mueve a 10 Conceptos → la enlaza en `Inicio.md`.
-  Un tema con ~7 notas gana su propio mapa en 20 Mapas.
-- Lo de Obsidian que se enseña acá (enlaces, propiedades, callouts) se
-  explica corto: el curso completo vive en el proyecto Obsidian.
+Creado el 2026-11-20. Desde el 2026-11-30, por decisión del usuario, el
+vault lo MANTIENE CLAUDE: el usuario escribe borradores sueltos (de
+memoria, como le salgan) y Claude los convierte en notas bien hechas,
+divididas y ordenadas. El recuerdo activo está en el borrador; la
+prolijidad es trabajo de Claude.
+- Vive en `~/Documents/Java` (misma ruta en los dos PCs; la sincroniza
+  Obsidian Sync), FUERA de este repo (público). El repo nunca copia notas.
+- Estructura:
+  - `Inicio.md`: índice. Una sección por tema con el enlace a cada nota
+    (o a su mapa, cuando el tema tiene uno).
+  - `00 Bandeja/`: borradores del usuario. Claude la deja VACÍA al procesar.
+  - `10 Conceptos/NN Tema/`: una subcarpeta por tema, con el mismo nombre
+    y orden que las secciones de `Inicio.md` (01 Fundamentos ... 12 Oficio
+    del programador). Tema nuevo = carpeta nueva + sección nueva.
+  - `20 Mapas/`: cuando un tema pasa de ~7 notas, Claude le crea su mapa
+    (`Mapa - <Tema>.md`) e `Inicio.md` pasa a enlazar el mapa.
+  - `90 Plantillas/Concepto.md`: el formato de toda nota.
+- `/nota [ruta]` (sin ruta = toda la Bandeja). Claude:
+  1. Lee SOLO los borradores, `Inicio.md` y las notas existentes que
+     necesite para no duplicar (las busca con rg por nombre y alias).
+     Nunca lee el vault entero "para ver".
+  2. Corrige el CONTENIDO de Java y la ortografía.
+  3. DIVIDE: una idea por nota. Si la idea ya tiene nota, la COMPLETA en
+     vez de crear otra.
+  4. Escribe cada nota con la plantilla: título = la idea en español,
+     corto y enlazable (sin `: / \ # ^ [ ] |`, que Obsidian no admite);
+     `aliases` con el término en inglés para buscarlo; código en
+     bloques ```java; nombres en inglés traducidos al lado, como en el
+     chat; "En el trabajo" como callout `> [!tip]`.
+  5. ENLAZA: sección de `Relacionado` + su línea en `Inicio.md`. Los
+     enlaces a conceptos sin nota quedan PENDIENTES (Obsidian los marca):
+     Claude NO llena el vault con contenido del libro por su cuenta; las
+     notas salen de lo que el usuario escribió (y sus correcciones).
+  6. Borra el borrador de la Bandeja (Sync y Recuperación de archivos
+     guardan el historial).
+  7. Reporta en el CHAT qué estaba mal en el borrador y por qué: ahí
+     está el aprendizaje. Una línea por error, más la lista de notas
+     creadas o tocadas.
+- Las notas pueden tener código Java (es material de estudio, como la
+  guía). La regla de que el usuario escribe el 100% del código sigue
+  valiendo para ejercicios/, no para el vault.
+- Lo de Obsidian que haga falta se explica corto: el curso completo vive
+  en el proyecto Obsidian.
 
 ### Plan por fases — RUTA.md (REGLA PERMANENTE)
 
@@ -517,7 +541,7 @@ Viven en `.claude/commands/`. Claude los nombra por su nombre exacto:
 | `/cierre` | cerrar el día, guardar todo y subir a git |
 | `/pendientes` | triage semanal: qué se pudre, qué se salda, qué se da de baja |
 | `/examen` | examen en frío, sin material al lado |
-| `/nota` | revisar una nota del vault de Obsidian `~/Documents/Java` |
+| `/nota` | pasar mis borradores del vault `~/Documents/Java` a notas ordenadas (Claude corrige, divide y archiva) |
 
 # ============================================================
 # CUÁNDO CORTAR LA SESIÓN LO DECIDE CLAUDE — REGLA PERMANENTE
