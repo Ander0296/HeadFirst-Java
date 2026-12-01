@@ -13,8 +13,9 @@ Aplicá el **flujo por tanda** completo de CLAUDE.md (no lo leas con
 Read: ya lo tenés cargado), respetando el presupuesto de contexto:
 
 1. Leé el material de la tanda en orden de página.
-2. TRADUCÍ FIEL Y COMPLETO cada página al archivo del capítulo en
-   `~/Documents/Java/50 Libro - Head First Java/` (flujo, paso 2):
+2. TRADUCÍ FIEL Y COMPLETO cada página REESCRIBIENDO ENTERO el único
+   archivo `~/Documents/Java/50 Libro - Head First Java/Tanda actual.md`
+   (la tanda anterior se borra; flujo, paso 2):
    `## Página X`, traducción literal sin saltear nada (anotaciones a
    mano incluidas), el código idéntico, y tus aportes aparte en
    callouts `> [!tip] 🧑‍🏫 Del profe`. Nunca dentro del repo.

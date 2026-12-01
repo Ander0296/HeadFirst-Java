@@ -81,8 +81,8 @@ Reglas que salen de eso:
    sesión: leerlo otra vez lo duplica y no aporta nada.
 5. Claude NO re-muestra páginas ya explicadas ni código ya mostrado en
    la sesión: lo referencia ("el ejemplo de la página 70").
-6. TRADUCCIÓN FIEL, ESCRITA UNA SOLA VEZ: va al archivo del capítulo en
-   el vault; el chat NO la repite (ver flujo por tanda, pasos 2 y 3).
+6. TRADUCCIÓN FIEL, ESCRITA UNA SOLA VEZ: va a UN solo archivo del vault
+   (se REEMPLAZA en cada tanda); el chat NO la repite (ver flujo por tanda, pasos 2 y 3).
 
 ### El presupuesto NO recorta el aprendizaje — REGLA PERMANENTE
 
@@ -370,10 +370,10 @@ prolijidad es trabajo de Claude.
   - `20 Mapas/`: cuando un tema pasa de ~7 notas, Claude le crea su mapa
     (`Mapa - <Tema>.md`) e `Inicio.md` pasa a enlazar el mapa.
   - `90 Plantillas/Concepto.md`: el formato de toda nota.
-  - `50 Libro - Head First Java/`: la TRADUCCIÓN FIEL del libro, un
-    archivo por capítulo (la escribe `/tanda`, ver flujo paso 2). Es el
-    único lugar del vault con contenido del libro; las notas de
-    `10 Conceptos` pueden enlazar a una página: `[[Cap 09 - ...#Página 681]]`.
+  - `50 Libro - Head First Java/Tanda actual.md`: la TRADUCCIÓN FIEL
+    de la tanda en curso, UN solo archivo que `/tanda` reescribe entero
+    (flujo, paso 2). Único lugar del vault con contenido del libro; las
+    notas NO lo enlazan (cambia en cada tanda).
 - `/nota [ruta]` (sin ruta = toda la Bandeja). Claude:
   1. Lee SOLO los borradores, `Inicio.md` y las notas existentes que
      necesite para no duplicar (las busca con rg por nombre y alias).
@@ -435,10 +435,11 @@ prolijidad es trabajo de Claude.
    deuda falsa que se relee en cada sesión.
 2. TRADUCCIÓN FIEL al archivo del capítulo (decisión del usuario,
    2026-11-30: el resumen "con palabras propias" perdía demasiado).
-   Vive en el vault, FUERA del repo (copyright):
-   `~/Documents/Java/50 Libro - Head First Java/Cap NN - <título en
-   español>.md`. Se agrega al final; capítulo nuevo = archivo nuevo +
-   su enlace en `Inicio.md`. Por cada página, en orden:
+   Vive en el vault, FUERA del repo (copyright), en UN SOLO archivo:
+   `~/Documents/Java/50 Libro - Head First Java/Tanda actual.md`. Cada
+   tanda lo REESCRIBE entero (decisión del usuario, 2026-11-30: una sola
+   traducción viva, no una pila; el historial queda en Obsidian Sync).
+   Arriba: capítulo, páginas y Sesión #NN. Por cada página, en orden:
    - `## Página X` (el número visible; "Pantallazo N" si no se ve),
      para que el usuario siga el libro con la vista.
    - Traducción LITERAL y COMPLETA al español: títulos, texto,
@@ -767,7 +768,7 @@ Si algo de eso hace falta, se explica y se espera la decisión.
 - EJERCICIOS-ARCHIVO.md → ejercicios completados y repasos cumplidos con
   su corrección completa. NO se lee al inicio: solo consulta puntual
 - Traducción fiel del libro → en el vault (`~/Documents/Java/50 Libro -
-  Head First Java/`), NUNCA dentro de este repo (ver flujo, paso 2)
+  Head First Java/Tanda actual.md`, se reemplaza en cada tanda), NUNCA dentro de este repo (ver flujo, paso 2)
 - paginas/ → material del libro de la tanda actual: .md con el texto
   copiado (formato preferido) o pantallazos cuando no hay texto. Input
   del usuario, NO subir a git: el repo es público y el libro tiene
