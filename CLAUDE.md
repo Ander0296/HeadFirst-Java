@@ -354,7 +354,8 @@ puntero "Si te trabás" (ej: "Checklist: ToDo/crear-una-clase-java.md").
 
 Decidido por el usuario el 2026-11-20: un vault de Obsidian propio para
 Java, su "segundo cerebro" de lo aprendido.
-- Vive en `~/Proyectos/Java-Notas`, FUERA de este repo (este repo es
+- Vive en `~/Documents/Java` (bóveda "Java" en Obsidian; ruta elegida
+  por el usuario el 2026-11-30, igual en los dos PCs), FUERA de este repo (este repo es
   público; el vault no usa git, lo sincroniza Obsidian Sync si el usuario
   lo activa). Este repo nunca copia sus notas.
 - Claude creó SOLO la estructura (carpetas, `Inicio.md` y la plantilla
@@ -516,7 +517,7 @@ Viven en `.claude/commands/`. Claude los nombra por su nombre exacto:
 | `/cierre` | cerrar el día, guardar todo y subir a git |
 | `/pendientes` | triage semanal: qué se pudre, qué se salda, qué se da de baja |
 | `/examen` | examen en frío, sin material al lado |
-| `/nota` | revisar una nota del vault de Obsidian `~/Proyectos/Java-Notas` |
+| `/nota` | revisar una nota del vault de Obsidian `~/Documents/Java` |
 
 # ============================================================
 # CUÁNDO CORTAR LA SESIÓN LO DECIDE CLAUDE — REGLA PERMANENTE

@@ -1,7 +1,7 @@
 ---
 description: Revisar una nota que escribí en mi vault de Java (Obsidian)
 ---
-Revisá esta nota de mi vault `~/Proyectos/Java-Notas`: $ARGUMENTS
+Revisá esta nota de mi vault `~/Documents/Java`: $ARGUMENTS
 
 Aplicá la regla "Vault de Obsidian (Java-Notas)" de CLAUDE.md:
 1. Leé SOLO la nota que nombro (y, si hace falta para los enlaces, `Inicio.md`).

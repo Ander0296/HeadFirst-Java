@@ -1,12 +1,13 @@
 # Configurar el vault de Obsidian `Java-Notas`
 
-El vault vive en `~/Proyectos/Java-Notas`. NO viaja por git: solo llega
+El vault vive en `~/Documents/Java` (bóveda "Java"), la MISMA ruta en los dos PCs:
+`/nota` y el candado de Claude la buscan ahí. NO viaja por git: solo llega
 a otro PC con Obsidian Sync. Las notas las escribís vos; Claude las
 revisa con `/nota`.
 
 ## 1. En el PC donde ya existe el vault
 
-- [ ] Obsidian → *Abrir carpeta como bóveda* → `~/Proyectos/Java-Notas`.
+- [ ] Obsidian → *Abrir carpeta como bóveda* → `~/Documents/Java`.
 - [ ] Ajustes → *Plantillas* → ubicación de la carpeta de plantillas: `90 Plantillas`.
 - [ ] Ajustes → *Archivos y enlaces* → ubicación de notas nuevas: `00 Bandeja`.
 - [ ] Ajustes → *Sync* → crear una bóveda remota nueva (cifrado de extremo a extremo, contraseña en 1Password) y conectarla.
@@ -14,7 +15,7 @@ revisa con `/nota`.
 
 ## 2. En el otro PC
 
-- [ ] Crear la carpeta vacía `~/Proyectos/Java-Notas` y abrirla como bóveda.
+- [ ] Crear la carpeta vacía `~/Documents/Java` y abrirla con *Abrir carpeta como bóveda* (NO "Crear bóveda nueva": arma OTRA carpeta adentro y queda `Java/Java`).
 - [ ] Ajustes → *Sync* → conectar la bóveda remota del paso 1 y esperar a que bajen los archivos.
       Ojo: si el vault ya está en Sync, no le pidas a Claude que vuelva a crear la estructura: se duplicaría. Si NO está en Sync todavía, Claude la crea en este PC y el Sync se activa desde acá (paso 1).
 - [ ] Repetir los ajustes de *Plantillas* y *Archivos y enlaces* (algunos no se sincronizan solos).
