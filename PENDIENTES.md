@@ -42,9 +42,8 @@ vs. el tigre.
 # DIFERIDO A PROPÓSITO
 # ============================================================
 
-- **Ready-Bake Code de `GameHelper`**: faltan sus 5 métodos privados.
-  Sin ellos `StartupBust` no compila. Rescate: pedir esas páginas como
-  pantallazo cuando toque hacer correr el juego completo.
+(Vacío desde el 2026-11-30: el Ready-Bake de `GameHelper` se dio de baja.
+Ver DADAS DE BAJA.)
 
 # ============================================================
 # BACKLOG VIEJO — VACÍO (saldado el 2026-09-08)
@@ -172,3 +171,38 @@ vivo (o CONCEPTOS DOMINADOS) sigue entrenando el mismo músculo. Cola 28 → 15.
 
 Los archivos quedan en ejercicios/. Rescate: igual que arriba (si se cae
 en un examen, repaso nuevo).
+
+## BORRÓN DE DEUDA — baja el 2026-11-30 (paso 1 del PLAN DE REGRESO, RUTA.md)
+
+Vuelta tras 5 semanas sin libro. Con la reforma "práctica liviana" (repasos
+solo de lo que sale MAL, tope de 3 cosas abiertas) la cola vieja no tiene
+sentido: lo que se caiga lo vuelve a detectar el `/examen` diagnóstico de
+los caps. 1-9. Se conserva solo el ej20 (== vs. equals, falló dos veces).
+
+**Repasos (15)** — todos con el original o el último repaso BIEN, salvo
+interface vs. abstracta (lo mide el diagnóstico):
+- ej11 XCopy/Clock r1 (vencía 03/08) · ej15 Agenda de contactos r1 (06/09)
+  · lib25 relaciones r1 (22/09) · lib02 Mixed Messages r3 (26/09)
+- concepto sobrescritura r2 (07/10) · lib05 BE the Compiler 2 r3 (08/10)
+  · lib03 Television r3 (09/10) · concepto interface vs. abstracta r1 (09/10)
+- lib23 árbol Doctor r2 (12/10) · lib27 Monster/Vampire r2 (17/10)
+  · concepto parseInt r2 (18/10) · lib10 What's legal? r2 (21/10)
+- ej08 arreglos r3 (29/10) · ej14 Termometro r3 (30/10)
+  · concepto compilador vs. JVM r3 (09/12; el r2 ter salió BIEN → se cierra)
+
+**Ejercicios (6)** — 54 a 59 días abiertos:
+- lib28 Abstract vs. Concrete, lib29 What's the Picture?, lib30 What's the
+  Declaration? — en papel; abstractas e interfaces las mide el diagnóstico.
+- ej19 Pool Puzzle Of76 — puzzle de nicho (opcional por regla).
+- lib31 constructor de Car, lib32 constructores de Duck — constructores son
+  80%: se hacen EN EL CHAT al repasar el cap. 9 (paso 3 del plan).
+
+**Diferido**: Ready-Bake de `GameHelper` — código para copiar, no para
+aprender; el juego StartupBust no se va a correr.
+
+**Spoilers del INICIO RÁPIDO**: pág. 319-321, 388-391, 538-540 (cap. 7) y
+620-624 (cap. 8) — capítulos cerrados o ejercicios dados de baja. Quedan
+197-199, 257 y 260-263 para el próximo triage.
+
+Los archivos quedan en ejercicios/. Rescate: si el concepto se cae en un
+examen, UN repaso nuevo a ~3 días.

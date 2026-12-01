@@ -1,15 +1,12 @@
 # EJERCICIOS — JAVA (Head First Java, 3ra ed.)
 
-⚠ 2026-11-30 — reforma "práctica liviana" (CLAUDE.md): repasos solo de
-lo que sale MAL, tope de 3 cosas abiertas, ejercicios del libro en el
-chat. BORRÓN PENDIENTE: lo hace el próximo `/pendientes` (paso 1 del
-PLAN DE REGRESO de RUTA.md); se conserva el ej20.
-
 Solo lo VIVO: pendientes [ ], en curso [~], repasos no cumplidos y
 CONCEPTOS DOMINADOS. Lo cerrado vive en EJERCICIOS-ARCHIVO.md, que NO se
 lee al inicio. Estados: [ ] · [~] · [x] (fecha). Corrección escrita acá:
 MÁXIMO 3 líneas, el detalle al chat. Los punteros dicen "de la guía",
 nunca "de GUIA-JAVA.md" (las sesiones viejas migran y mentirían).
+TOPE: máximo 3 cosas abiertas (ejercicios + repasos). Borrón de deuda
+aplicado el 2026-11-30 (ver PENDIENTES.md, DADAS DE BAJA).
 
 FORMATOS (copiar y llenar):
 
@@ -17,108 +14,25 @@ EJERCICIO #NN — [tema] (Ubicación pág. X, Sesión #Y) — [ ] pendiente
 Tipo: programa desde cero | completar/corregir código | conceptual | mini-diseño
 Arranque: ejercicios/ejNN-nombre/ | Si te trabás: Sesión #Y de la guía
 
-LIBRO — [nombre] (Ubicación pág. X, Sesión #Y) — [ ] pendiente
-Arranque: ejercicios/libNN-nombre.md | Si te trabás: Sesión #Y de la guía
-
 REPASO — [nombre] (rX) — programado: AAAA-MM-DD — [ ] pendiente
 Arranque: ejercicios/repasos/... (desde cero, sin mirar el original) (lo crea `/repaso`)
 
 # ============================================================
-# EJERCICIOS ABIERTOS
+# EJERCICIOS ABIERTOS (1 de 3)
 # ============================================================
-
-LIBRO — Sharpen your pencil: "Abstract versus Concrete classes" (pág. 557-560, Sesión #103) — [ ] pendiente
-Arranque: ejercicios/lib28-sharpen-abstracta-o-concreta.md | Si te trabás: Sesiones #102 y #103 de la guía
-OJO: el arranque dice "15 huecos" por error; son 21.
-
-LIBRO — Exercise: "What's the Picture?" (pág. 615-617, Sesión #113) — [ ] pendiente
-Arranque: ejercicios/lib29-whats-the-picture.md | Si te trabás: Sesiones #111-#113 de la guía
-
-LIBRO — Exercise: "What's the Declaration?" (pág. 617, Sesión #113) — [ ] pendiente
-Arranque: ejercicios/lib30-whats-the-declaration.md | Si te trabás: Sesiones #111-#113 de la guía
-
-EJERCICIO #19 — Pool Puzzle: Acts/Clowns/Of76 (Ubicación pág. 619-620, Sesión #114) — [ ] pendiente
-Tipo: completar/corregir código
-Arranque: ejercicios/ej19-pool-puzzle-of76/ | Si te trabás: Sesiones #111-#114 y #104 (getClass) de la guía (el arranque dice #106 por error)
-
-LIBRO — Sharpen your pencil: "¿qué haría el constructor de Car?" (pág. 644-645, Sesión #120) — [ ] pendiente
-Arranque: ejercicios/lib31-sharpen-constructor-car.md | Si te trabás: Sesiones #119 y #120 de la guía
-
-LIBRO — Sharpen your pencil "Yours to solve": ¿qué constructor de Duck corre? (pág. 657-659, Sesión #123) — [ ] pendiente
-Arranque: ejercicios/lib32-sharpen-constructores-duck.md | Si te trabás: Sesiones #122 y #123 de la guía
-
 
 EJERCICIO #20 — RE-ESTUDIO "¿quién compara y qué compara?" (== vs. equals() vs. toString()) — [ ] pendiente
 Tipo: programa desde cero + tabla de predicciones
 Arranque: ejercicios/ej20-quien-compara/ | Si te trabás: Sesiones #104 y #55 de GUIA-ARCHIVO.md (releerlas ANTES)
-Motivo: r1 y r1 bis de "== vs. equals()" mal dos veces seguidas. Al completarse, se agenda el repaso del concepto a ~3 días.
+Motivo: r1 y r1 bis de "== vs. equals()" mal dos veces seguidas. Si sale MAL, UN repaso a ~3 días; si sale bien, se cierra.
 
 # ============================================================
 # REPASOS PROGRAMADOS (ordenados por fecha: el de arriba es el que toca)
 # ============================================================
 
-Nota: corrección completa en EJERCICIOS-ARCHIVO.md; acá solo el "punto a mirar". Criterio (2026-08-25):
-por RIESGO (los que ya fallaron primero), uno por día; el arranque lo crea `/repaso` en el momento.
-
-REPASO — EJERCICIO #11 BE the Compiler: XCopy/Clock (pág. 307) (r1) — programado: 2026-08-03 — [ ] pendiente
-Arranque: ejercicios/repasos/ej11-r1/ (lo crea `/repaso`)
-Mirar: leer el valor exacto que pasa setTime() antes de anotar el output.
-
-REPASO — EJERCICIO #15 "Agenda de contactos" (r1) — programado: 2026-09-06 — [ ] pendiente
-Arranque: ejercicios/repasos/ej15-r1/ (lo crea `/repaso`)
-Original BIEN. Mirar: imprimir `i` (no `indexOf(get(i))`), sin `== true` sobre un boolean, y un println con concatenación. ToDo/recorrer-una-coleccion.md
-
-REPASO — LIBRO Sharpen your pencil: ¿qué relaciones tienen sentido? (pág. 505) (r1) — programado: 2026-09-22 — [ ] pendiente
-Arranque: ejercicios/repasos/lib25-r1.md (lo crea `/repaso`)
-Original: 11/11 en SÍ/NO, pero sin escribir las invertidas hasta que se le pidió. Mirar que clasifique cada NO en los tres tipos (invertido / TIENE-UN / sin arreglo) y ESCRIBA la línea corregida. ToDo/entregar-un-ejercicio.md (Nivel 1, condicionales).
-
-REPASO — LIBRO Mixed Messages (pág. 127-129) (r3) — programado: 2026-09-26 — [ ] pendiente
-Arranque: ejercicios/repasos/lib02-r3.md (lo crea `/repaso`)
-ÚLTIMO DEL CICLO: si sale bien, GRADÚA. 5/5 las tres veces. Que TRACE el bucle: `y` llega a 10 (3 dígitos) y `x` sube DOS veces por vuelta (3 vueltas, no 5).
-
-REPASO — CONCEPTO "qué método corre cuando hay sobrescritura" (r2) — programado: 2026-10-07 — [ ] pendiente
-Arranque: ejercicios/repasos/concepto-sobrescritura-r2.md (lo crea `/repaso`)
-r1 BIEN (5/5): leyó el método ENTERO y escribió la salida en orden — las dos caídas de los exámenes del 17/09 y 20/09 quedaron resueltas. Mirar que sostenga el orden cuando la cadena de llamadas tenga TRES niveles, y que no arrastre líneas de la versión del padre que la subclase no tiene.
-
-REPASO — LIBRO BE the Compiler, parte 2 (pág. 183-184) (r3) — programado: 2026-10-08 — [ ] pendiente
-Arranque: ejercicios/repasos/lib05-r3.md (lo crea `/repaso`)
-ÚLTIMO DEL CICLO: si sale bien, GRADÚA. Mirar la SALIDA del archivo B: puso la del método que NO se llama. Que lea el println DESDE ADENTRO del método que se ejecuta. ToDo/entregar-un-ejercicio.md (Nivel 2).
-
-REPASO — LIBRO Sharpen your pencil: "Television" (pág. 162-163) (r3) — programado: 2026-10-09 — [ ] pendiente
-Arranque: ejercicios/repasos/lib03-television-r3.md (lo crea `/repaso`)
-ÚLTIMO DEL CICLO: si sale bien, GRADÚA. Errores NUEVOS a mirar: `static` en instance variables, y el nombre EXACTO de la variable adentro del método (MARCA≠marca). ToDo/crear-una-clase-java.md
-
-REPASO — CONCEPTO "herencia simple de clases, múltiple de interfaces" (r1) — programado: 2026-10-09 — [ ] pendiente
-Arranque: ejercicios/repasos/concepto-interface-vs-abstracta-r1.md (lo crea `/repaso`; caso NUEVO de clase abstracta vs. interface)
-EXAMEN 06/10 A MEDIAS: eligió interface (bien) por "solo la implementa quien vuela", pero no vio que las clases YA tenían `extends` y que una segunda superclase no compila. Mirar que mire los `extends` existentes antes de elegir.
-
-REPASO — LIBRO Sharpen your pencil: contar el árbol Doctor (pág. 482) (r2) — programado: 2026-10-12 — [ ] pendiente
-Arranque: ejercicios/repasos/lib23-r2.md (lo crea `/repaso`)
-r1 bis BIEN 8/8 (separó variables de métodos, dijo "sobrescrito"). Mirar que escriba el NÚMERO total en cada conteo (no solo "ninguna propia + una heredada") y que en P8 diga que FamilyDoctor es HERMANO de Surgeon: la herencia baja, no va de costado.
-
-REPASO — LIBRO BE the Compiler: Monster/Vampire (pág. 533-535) (r2) — programado: 2026-10-17 — [ ] pendiente
-Arranque: ejercicios/repasos/lib27-r2.md (lo crea `/repaso`)
-r1 BIEN 4/4 con porqué en los 4 pares. Mirar: que LLENE la línea final (en blanco 2 veces), que nombre "tipo de RETORNO" en el par 2 y que no diga que un byte llamaría al de Vampire (con referencia Monster, el compilador solo ve frighten(int)). ToDo/entregar-un-ejercicio.md (Nivel 4).
-
-REPASO — CONCEPTO "String vs. int: Integer.parseInt" (r2) — programado: 2026-10-18 — [ ] pendiente
-Arranque: ejercicios/repasos/concepto-parseint-r2/ (lo crea `/repaso`)
-r1 BIEN (04/10): `Integer.parseInt`, línea completa, "concatenar". Mirar: que no lo llame "casteo", que declare `int` (no `Integer`) y que explique el "ocho" como tipos (compilador) vs. valores (ejecución). ToDo/entregar-un-ejercicio.md (Nivel 3).
-
-REPASO — LIBRO "What's legal?" (pág. 305-306) (r2) — programado: 2026-10-21 — [ ] pendiente
-Arranque: ejercicios/repasos/lib10-r2.md (lo crea `/repaso`)
-r1 BIEN 9/9 (07/10) con porqué en TODAS las líneas, incluido `byte h` (mira el retorno). Mirar que diga "cast" (no "conversión") y que el tipo manda sobre el valor (80 cabría en un byte y aun así no compila).
-
-REPASO — EJERCICIO #08 BE the Compiler: arrays (pág. 245-246) (r3) — programado: 2026-10-29 — [ ] pendiente
-Arranque: ejercicios/repasos/ej08-r3/ (dos archivos) (lo crea `/repaso`)
-ÚLTIMO DEL CICLO: si sale bien, GRADÚA. r2 BIEN (29/09): nombró las DOS excepciones, "arranca y revienta", "arreglo" siempre. Arrastra (3ª vez): no escribió las 2 líneas que B imprime antes de reventar, y `z < 3` en vez de `h.length`. ToDo/entregar-un-ejercicio.md (Nivel 3) · ToDo/recorrer-una-coleccion.md (2).
-
-REPASO — EJERCICIO #14 Termometro "¿dónde vive cada cosa?" (r3) — programado: 2026-10-30 — [ ] pendiente
-Arranque: ejercicios/repasos/ej14-r3/ (lo crea `/repaso`)
-ÚLTIMO DEL CICLO: si sale bien, GRADÚA. r2 BIEN (30/09): `private` resuelto. Mirar: que el método de frío/calor IMPRIMA (no devuelva), `get` en los que devuelven, y que el TestDrive pruebe LAS DOS ramas del if. ToDo/crear-una-clase-java.md (Niveles 3 y 6).
-
-REPASO — CONCEPTO "el compilador mira la referencia, la JVM mira el objeto" (r3) — programado: 2026-12-09 — [ ] pendiente
-Arranque: ejercicios/repasos/concepto-compilador-vs-jvm-r3.md (lo crea `/repaso`; caso NUEVO y corto)
-ÚLTIMO DEL CICLO: si sale bien, GRADÚA. r2 ter BIEN (09/11): retorno = tipo de la firma (primera vez que no toma el `new`), `class Truck` con "class", cast hacia abajo respondido. Mirar: que ESCRIBA quién detecta el error, que no diga "apunta a Vehicle" cuando el objeto es Truck, que diga "cast" y no "convertir", y que explique POR QUÉ `getClass()` da eso. ToDo/entregar-un-ejercicio.md (Nivel 3).
+(Vacío desde el borrón del 2026-11-30.) Entra un repaso solo cuando una
+práctica sale MAL o un concepto se cae en un `/examen`: UNO, a ~3 días.
+El arranque lo crea `/repaso` en el momento.
 
 
 # ============================================================
