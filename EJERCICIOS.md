@@ -18,7 +18,7 @@ REPASO — [nombre] (rX) — programado: AAAA-MM-DD — [ ] pendiente
 Arranque: ejercicios/repasos/... (desde cero, sin mirar el original) (lo crea `/repaso`)
 
 # ============================================================
-# EJERCICIOS ABIERTOS (1 de 3)
+# EJERCICIOS ABIERTOS (tope 3: hoy ej20 + 2 repasos = 3, LLENO)
 # ============================================================
 
 EJERCICIO #20 — RE-ESTUDIO "¿quién compara y qué compara?" (== vs. equals() vs. toString()) — [ ] pendiente
@@ -30,9 +30,16 @@ Motivo: r1 y r1 bis de "== vs. equals()" mal dos veces seguidas. Si sale MAL, UN
 # REPASOS PROGRAMADOS (ordenados por fecha: el de arriba es el que toca)
 # ============================================================
 
-(Vacío desde el borrón del 2026-11-30.) Entra un repaso solo cuando una
-práctica sale MAL o un concepto se cae en un `/examen`: UNO, a ~3 días.
-El arranque lo crea `/repaso` en el momento.
+Entra un repaso solo cuando una práctica sale MAL o un concepto se cae en
+un `/examen`: UNO, a ~3 días. El arranque lo crea `/repaso` en el momento.
+
+REPASO — CONCEPTO "el compilador mira la referencia, la JVM mira el objeto" (getClass + cast hacia abajo) — programado: 2026-12-03 — [ ] pendiente
+Arranque: ejercicios/repasos/concepto-compilador-vs-jvm-r4.md (lo crea `/repaso`; caso NUEVO)
+EXAMEN 30/11: `Woof` bien, pero `getClass()` con `Animal a = new Dog()` dijo "Animal" (2ª caída en examen) y arregló `a.fetch()` agregando el método al padre en vez de `((Dog) a).fetch()`. Mirar: que `getClass()` sea `class Dog`, el downcast y cuándo da `ClassCastException`. ToDo/entregar-un-ejercicio.md (Nivel 3).
+
+REPASO — CONCEPTO "interface vs. clase abstracta" — programado: 2026-12-03 — [ ] pendiente
+Arranque: ejercicios/repasos/concepto-interface-vs-abstracta-r2.md (lo crea `/repaso`; caso NUEVO)
+EXAMEN 30/11: "no recuerdo la diferencia" (06/10 había salido a medias). Mirar: que diga qué puede tener cada una, una sola `extends` vs. muchas `implements`, y que mire los `extends` existentes ANTES de elegir.
 
 
 # ============================================================

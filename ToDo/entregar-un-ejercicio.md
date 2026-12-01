@@ -75,6 +75,12 @@ no se puede esconder nada.
       ejecutan de verdad** y en qué orden. Si sacaste o agregaste una
       línea como arreglo, releé el `main` YA arreglado: las líneas que
       quedan son las únicas que imprimen.
+- [ ] **Si hay un `new` de una clase con `extends`, escribí la línea
+      invisible `super();` arriba de cada constructor de la cadena** y
+      seguila hasta la clase de más arriba. Los `println` salen del padre
+      al hijo: el primer constructor en ser llamado es el último en
+      terminar. (`new Puppy()` con Animal → Dog → Puppy imprime A, D, P;
+      contestar solo "P" ya pasó en un examen.)
 - [ ] **No confundas la variable con la cuenta que la usa.** En
       `print(ivar + 6)` con `ivar = 7`, la variable SIGUE valiendo 7: lo
       que se imprime es el resultado, 13. Una cuenta adentro de un

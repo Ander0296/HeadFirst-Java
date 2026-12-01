@@ -29,7 +29,9 @@ Decisión: NO se reinicia el libro (serían ~4-5 meses sin material nuevo,
 y releer fija poco). En cambio:
 1. [x] Borrón de deuda con `/pendientes` (2026-11-30): bajas de 15
    repasos y 6 ejercicios; se conservó el ej20 (== vs. equals).
-2. [ ] Diagnóstico: `/examen` en frío de los caps. 1-9.
+2. [x] Diagnóstico: `/examen` en frío de los caps. 1-9 (2026-11-30).
+   Flojos: cap. 5 (parseInt), caps. 7-8 (getClass, downcast, interface
+   vs. abstracta), cap. 9 (encadenamiento de constructores).
 3. [ ] Repaso por capítulos con el vault, del 1 al 9 y en orden, una
    sesión por capítulo: Claude da SOLO la lista de conceptos clave del
    capítulo (sacada de la guía, sin explicarlos); el usuario escribe de
