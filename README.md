@@ -133,8 +133,10 @@ misma página en texto, y encima Claude lo lee con menos precisión.
 | MIXTA (aunque sea 1 imagen)    | como imágenes| 1                 |
 
 Cómo paso una tanda de TEXTO (lo preferido):
-- Selecciono el texto en Kindle, lo copio y lo pego en un archivo
-  nuevo: `paginas/tanda-01.md` (después `tanda-02.md`, etc.).
+- Selecciono el texto en Kindle, lo copio y lo pego DESDE OBSIDIAN en
+  `50 Libro - Head First Java/Tanda actual.md` (vault "Java"),
+  reemplazando lo que tenía. Claude lo lee y lo reescribe con la
+  traducción.
 - Antes de cada pedazo pongo una línea con la referencia:
   `## PÁGINA 207` (o la Ubicación de Kindle). Con eso Claude puede
   anunciar "PÁGINA 207:" y yo sigo el libro con la vista.
@@ -170,8 +172,9 @@ me lo dice el profe (ver "quién decide qué", más abajo).
 cd ~/Proyectos/HeadFirst-Java
 ```
 
-Y dejo la tanda en `paginas/`: el texto copiado de Kindle en un `.md`, o los
-pantallazos si la página no se puede copiar. (Cómo armarla: la sección "Cómo
+Y dejo la tanda: el texto de Kindle pegado en `Tanda actual.md` del vault
+(desde Obsidian), o los pantallazos en `paginas/` si la página no se puede
+copiar. (Cómo armarla: la sección "Cómo
 armar una tanda".)
 
 Si hoy no vengo a ver páginas nuevas —vengo a entregar un ejercicio, a hacer

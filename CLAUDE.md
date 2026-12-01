@@ -62,9 +62,16 @@ CADA turno posterior. Costo aproximado por página del libro:
 
 Reglas que salen de eso:
 
-1. SI LA PÁGINA TIENE TEXTO SELECCIONABLE EN KINDLE, VA COMO TEXTO
-   (paginas/tanda-NN.md, con una línea `## PÁGINA X` antes de cada
-   pedazo para poder anunciarla). El pantallazo se reserva para lo que
+1. SI LA PÁGINA TIENE TEXTO SELECCIONABLE EN KINDLE, VA COMO TEXTO,
+   pegado DESDE OBSIDIAN en el vault (decisión del usuario,
+   2026-12-01): `~/Documents/Java/50 Libro - Head First Java/Tanda
+   actual.md`, reemplazando lo que tenía, con una línea `## PÁGINA X`
+   antes de cada pedazo para poder anunciarla. `/tanda` lo lee ahí y
+   lo REESCRIBE con la traducción (flujo, paso 2): el inglés pegado no
+   se conserva. Cómo distinguir material NUEVO de una traducción ya
+   hecha: toda traducción de Claude empieza con el frontmatter (`---`
+   y `capitulo:`); si el archivo NO empieza así, es material sin
+   explicar. paginas/ queda SOLO para pantallazos. El pantallazo se reserva para lo que
    SOLO existe como imagen: diagramas, tablas dibujadas, Code Magnets,
    crucigramas, viñetas con dibujos.
 2. Tamaño de tanda SEGÚN FORMATO (no hay un número único):
@@ -430,8 +437,9 @@ prolijidad es trabajo de Claude.
 
 ### Flujo por cada tanda de páginas (tamaño según formato — ver Presupuesto de contexto)
 
-1. Leer el material de la tanda: los .md de paginas/ si vino como
-   texto, o los pantallazos que el usuario indique.
+1. Leer el material de la tanda: el texto pegado en el `Tanda
+   actual.md` del vault, o los pantallazos de paginas/ que el usuario
+   indique.
    Si falta un tramo, CLASIFICARLO EN EL MOMENTO (regla de PENDIENTES.md)
    y decirlo en UNA línea: "cubierto igual" (se descarta y no se anota
    en ningún lado), "hueco de formato" (Kindle web no lo dejó copiar y
@@ -526,7 +534,7 @@ Es lo primero de CADA sesión. Claude:
    | # | Si encuentra... | La sesión de hoy es |
    | --- | --- | --- |
    | 1 | el PLAN DE REGRESO sin terminar (línea del INICIO RÁPIDO; detalle en RUTA.md) | **su próximo paso** (alterna repaso de capítulo y tanda) |
-   | 2 | material sin explicar en paginas/ | **TANDA** (y después, si sobra energía, UNA práctica de las filas 3-5) |
+   | 2 | material sin explicar: `Tanda actual.md` del vault NO empieza con el frontmatter (`---` / `capitulo:`), o hay pantallazos en paginas/ | **TANDA** (y después, si sobra energía, UNA práctica de las filas 3-5) |
    | 3 | un ejercicio [~] en curso que el usuario ya entregó | **ENTREGA** |
    | 4 | un repaso VENCIDO en REPASOS PROGRAMADOS | **REPASO** (el más antiguo primero) |
    | 5 | ejercicios [ ] pendientes | **EJERCICIO** |
@@ -551,7 +559,7 @@ Viven en `.claude/commands/`. Claude los nombra por su nombre exacto:
 | Comando | Para qué |
 | --- | --- |
 | `/arranque` | dónde quedamos, cómo se llama esta sesión y qué toca hoy — el primero de cada sesión |
-| `/tanda` | explicar la tanda de páginas que está en paginas/ |
+| `/tanda` | explicar la tanda pegada en `Tanda actual.md` del vault (y los pantallazos de paginas/, si hay) |
 | `/entrega` | corregir un ejercicio terminado |
 | `/repaso` | hacer un repaso vencido, desde cero |
 | `/cambio` | cerrar esta sesión y abrir una limpia (mitad del día) |
@@ -773,8 +781,8 @@ Si algo de eso hace falta, se explica y se espera la decisión.
   su corrección completa. NO se lee al inicio: solo consulta puntual
 - Traducción fiel del libro → en el vault (`~/Documents/Java/50 Libro -
   Head First Java/Tanda actual.md`, se reemplaza en cada tanda), NUNCA dentro de este repo (ver flujo, paso 2)
-- paginas/ → material del libro de la tanda actual: .md con el texto
-  copiado (formato preferido) o pantallazos cuando no hay texto. Input
+- paginas/ → SOLO pantallazos de la tanda actual, cuando la página no
+  se puede copiar (el texto se pega en `Tanda actual.md` del vault). Input
   del usuario, NO subir a git: el repo es público y el libro tiene
   copyright
 - ejercicios/ → código Java del usuario, una carpeta por ejercicio
