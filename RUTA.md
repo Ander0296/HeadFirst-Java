@@ -32,16 +32,23 @@ y releer fija poco). En cambio:
 2. [x] Diagnóstico: `/examen` en frío de los caps. 1-9 (2026-11-30).
    Flojos: cap. 5 (parseInt), caps. 7-8 (getClass, downcast, interface
    vs. abstracta), cap. 9 (encadenamiento de constructores).
-3. [ ] Repaso por capítulos con el vault, del 1 al 9 y en orden, una
-   sesión por capítulo: Claude da SOLO la lista de conceptos clave del
-   capítulo (sacada de la guía, sin explicarlos); el usuario escribe de
-   memoria en `00 Bandeja` todo lo que recuerde; `/nota` lo corrige y lo
-   archiva. Capítulos hechos: —
-4. [ ] Relectura con traducción fiel SOLO de los capítulos que el
-   diagnóstico marque flojos.
-Mientras dura se ALTERNA (una sesión de repaso de capítulo, una de tanda
-nueva) para que el libro no se frene. Termina cuando el paso 3 llega al
-cap. 9: se borra esta sección y se anota en Engram.
+REORDENADO el 2026-11-30 (decisión del usuario, tras el diagnóstico: los
+caps. 1-6 salieron firmes y lo que lo hace sentir perdido son los 7-9):
+3. [ ] **Relectura SELECTIVA con traducción fiel de los caps. 7 y 8**,
+   ANTES de seguir con el 9. No el capítulo entero: Claude saca de la
+   guía (y de GUIA-ARCHIVO.md) los rangos de páginas de los conceptos
+   que se cayeron (polimorfismo + `getClass()`, cast hacia abajo, clase
+   abstracta vs. interface, por qué una sola `extends`) y el usuario
+   trae solo esos. Tandas chicas; ejercicios del libro en el chat.
+   Tramos hechos: —
+4. [ ] Volver al cap. 9 en la pág. 687. El encadenamiento de
+   constructores se refuerza ahí (`super(name)` es la misma idea); si
+   sigue flojo, releer el tramo de constructores del cap. 9.
+5. [ ] Repaso de los caps. 1-6 con el vault, RÁPIDO y opcional
+   (intercalado cuando no haya tanda): Claude da la lista de conceptos,
+   el usuario escribe de memoria en `00 Bandeja`, `/nota` corrige. El
+   cap. 5 primero (`parseInt` salió flojo).
+Termina cuando el paso 4 arranca: se borra esta sección y se anota en Engram.
 
 Termina la fase cuando: último capítulo explicado + nada abierto en
 EJERCICIOS.md.
