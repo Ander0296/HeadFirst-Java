@@ -1,5 +1,10 @@
 # EJERCICIOS — JAVA (Head First Java, 3ra ed.)
 
+⚠ 2026-11-30 — reforma "práctica liviana" (CLAUDE.md): repasos solo de
+lo que sale MAL, tope de 3 cosas abiertas, ejercicios del libro en el
+chat. BORRÓN PENDIENTE: lo hace el próximo `/pendientes` (paso 1 del
+PLAN DE REGRESO de RUTA.md); se conserva el ej20.
+
 Solo lo VIVO: pendientes [ ], en curso [~], repasos no cumplidos y
 CONCEPTOS DOMINADOS. Lo cerrado vive en EJERCICIOS-ARCHIVO.md, que NO se
 lee al inicio. Estados: [ ] · [~] · [x] (fecha). Corrección escrita acá:
@@ -117,7 +122,7 @@ Arranque: ejercicios/repasos/concepto-compilador-vs-jvm-r3.md (lo crea `/repaso`
 
 
 # ============================================================
-# CONCEPTOS DOMINADOS (entran al graduarse un ejercicio con r3 bien)
+# CONCEPTOS DOMINADOS (entra un concepto SÓLIDO en dos /examen distintos)
 # ============================================================
 
 - Compile-time vs. runtime: un programa bien anidado COMPILA aunque tenga un bucle infinito; eso es un problema de EJECUCIÓN.

@@ -209,8 +209,9 @@ guía y me lo pasa el profe ya escrito.
 
 ### PASO 5 — entrego lo que traigo hecho `[CLAUDE]`
 
-Si terminé un ejercicio, va **antes** que las páginas nuevas: el prompt ya
-relleno está al final del archivo de arranque, lo copio de ahí.
+**Las páginas nuevas van primero**, con la cabeza fresca. Si después me queda
+energía, hago UNA práctica: si terminé un ejercicio, lo entrego (el prompt ya
+relleno está al final del archivo de arranque, lo copio de ahí).
 
 ```
 /entrega el ej13 está en ejercicios/ej13-multifor/, compila y corre bien
@@ -281,9 +282,7 @@ El profe siempre tiene que poder contestarla con un bloque `▶ SIGUE`.
 No tengo que acordarme: me lo propone él, en una línea, cuando pasa alguna de
 estas. Si digo que no, no insiste.
 
-- Sumé 3 conceptos nuevos a la lista de dominados.
 - Cerré un capítulo del libro.
-- Se graduó un ejercicio (pasó su tercer repaso).
 - Pasaron ~2 semanas sin ningún examen.
 - Contesté algo con la palabra correcta pero sonó recitado.
 
@@ -306,10 +305,14 @@ ahí el que rinde mal es el contexto, no yo.
    cosas dichas antes o se pone lento, se lo digo: esa es la señal de
    contexto saturado y se corta igual.
 6. Los ejercicios del libro (Sharpen your pencil, BE the compiler,
-   Code Magnets, Pool Puzzle...) SIEMPRE los intento a mano ANTES de
-   mirar la solución del libro o pedírsela a Claude.
-7. Los repasos se hacen DESDE CERO, sin mirar mi solución original:
-   releer no fija nada, volver a resolver sí.
+   Code Magnets, Pool Puzzle...) SIEMPRE los intento ANTES de mirar la
+   solución, y los contesto EN EL CHAT, al momento. Solo un programa
+   para compilar tiene archivo; crucigramas y puzzles son opcionales.
+7. **Práctica liviana**: páginas primero; una práctica por sesión como
+   máximo; un programa por capítulo; repaso solo de lo que me salió mal
+   (desde cero, sin mirar mi solución original); nunca más de 3 cosas
+   abiertas. Lo que salió bien lo sostienen Anki y el `/examen` cada
+   ~2 semanas.
 8. `paginas/` NUNCA se sube a git: el repo es público y el contenido
    del libro tiene copyright. El profe lo verifica antes de cada
    commit.

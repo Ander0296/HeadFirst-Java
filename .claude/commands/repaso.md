@@ -21,13 +21,9 @@ desde cero: verla arruina la prueba.
 
 Cuando lo entregue, compará mi versión nueva contra la original (está
 en `EJERCICIOS-ARCHIVO.md`): qué mejoré, qué error repetí y POR QUÉ.
-Después actualizá REPASOS en `EJERCICIOS.md`: si salió bien, agendá el
-siguiente del ciclo; si salió mal, acortá el intervalo a ~3 días; mal
-DOS veces seguidas = RE-ESTUDIO. Si el r3 salió bien, graduá el
-ejercicio y pasá sus conceptos a CONCEPTOS DOMINADOS.
-
-Si el r3 salió bien y el concepto se graduó, proponeme `/examen`: la
-graduación dice que el ejercicio salió, el examen dice si el concepto se
-sostiene FUERA de ese ejercicio.
+Después actualizá `EJERCICIOS.md` (regla de repasos de CLAUDE.md): si
+salió bien, el repaso se CIERRA (sin agendar otro); si salió mal, es
+RE-ESTUDIO: releer la sesión de la guía + práctica nueva del profe +
+checklist de ToDo/.
 
 Cerrá con el bloque `▶ SIGUE`.

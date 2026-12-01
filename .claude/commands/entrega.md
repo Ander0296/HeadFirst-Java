@@ -18,7 +18,7 @@ un ejercicio de papel, no aplica).
 3. En `EJERCICIOS.md`, corrección de **3 líneas como máximo** (qué
    estuvo bien, qué estuvo mal, por qué). El detalle largo va al chat.
 4. Si quedó completado: movelo con su corrección a
-   `EJERCICIOS-ARCHIVO.md` y agendá sus repasos (r1 ~3-4 días).
+   `EJERCICIOS-ARCHIVO.md`. Si salió BIEN no se agenda repaso; si salió MAL, UN repaso a ~3 días.
 5. Si el error que cometí ya lo había cometido antes, o si un
    checklist de `ToDo/` ya lo cubría, decímelo y actualizá el
    checklist según la regla de esa carpeta.

@@ -11,22 +11,38 @@ LLEGAR a ella, con el profe proponiendo lo más vigente en ese momento.
 
 - Las sesiones numeradas, Engram, GUIA-JAVA.md y EJERCICIOS.md.
 - Yo escribo todo el código a mano; Claude explica, corrige y guía.
-- Los repasos espaciados (evolucionan de individuales a integradores,
-  pero no desaparecen).
+- Los repasos: Anki diario + `/examen` cada ~2 semanas + UN repaso de lo
+  que sale mal (reforma "práctica liviana", 2026-11-30).
 - git pull al empezar / git push al terminar (dos PCs).
 - Todo en español; todo inglés citado va con su traducción al lado.
 
 ## FASE 1 — El libro (⬅ FASE ACTUAL)
 
 Objetivo: terminar Head First Java ENTENDIENDO, no solo leyendo.
-Cómo: el sistema actual (tandas, ejercicios del libro y del profe,
-repasos espaciados).
-Evolución de los repasos dentro de esta fase: cuando el repaso r3 de
-un ejercicio sale bien, el ejercicio se GRADÚA y sus conceptos pasan
-al pool de conceptos dominados; con 3+ conceptos en el pool arrancan
-los REPASOS INTEGRADORES (las reglas exactas están en CLAUDE.md).
-Termina cuando: último capítulo explicado + ejercicios pendientes en
-cero + repasos individuales al día.
+Cómo (reforma "práctica liviana", 2026-11-30): tanda primero con
+traducción fiel en el vault; ejercicios del libro en el chat; UN programa
+por capítulo; repasos solo de lo que sale mal; tope de 3 cosas abiertas.
+
+### PLAN DE REGRESO — ACTIVO (desde 2026-11-30, tras 5 semanas sin libro)
+
+Decisión: NO se reinicia el libro (serían ~4-5 meses sin material nuevo,
+y releer fija poco). En cambio:
+1. [ ] Borrón de deuda con `/pendientes`: baja de casi todo lo viejo
+   (repasos y ejercicios); se conserva el ej20 (== vs. equals).
+2. [ ] Diagnóstico: `/examen` en frío de los caps. 1-9.
+3. [ ] Repaso por capítulos con el vault, del 1 al 9 y en orden, una
+   sesión por capítulo: Claude da SOLO la lista de conceptos clave del
+   capítulo (sacada de la guía, sin explicarlos); el usuario escribe de
+   memoria en `00 Bandeja` todo lo que recuerde; `/nota` lo corrige y lo
+   archiva. Capítulos hechos: —
+4. [ ] Relectura con traducción fiel SOLO de los capítulos que el
+   diagnóstico marque flojos.
+Mientras dura se ALTERNA (una sesión de repaso de capítulo, una de tanda
+nueva) para que el libro no se frene. Termina cuando el paso 3 llega al
+cap. 9: se borra esta sección y se anota en Engram.
+
+Termina la fase cuando: último capítulo explicado + nada abierto en
+EJERCICIOS.md.
 
 ## FASE 2 — Consolidación (2 a 4 semanas, apenas termine el libro)
 

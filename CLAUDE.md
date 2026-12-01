@@ -136,15 +136,23 @@ que el profe piense mejor, no para que hable menos.
 
 Head First Java incluye ejercicios integrados en cada capítulo
 (Sharpen your pencil, BE the compiler, Code Magnets, Pool Puzzle,
-Exercise, crucigramas...). Política:
-- El usuario los intenta a mano ANTES de mirar la solución del libro
-  o pedirla.
-- Claude corrige dando primero pistas, no la solución completa de
-  entrada (salvo que el usuario la pida explícitamente).
-- EJERCICIOS.md registra dos tipos: ejercicios del libro pendientes y
-  ejercicios extra creados por Claude cuando el tema lo amerite.
+Exercise, crucigramas...). Política desde 2026-11-30 (ver "Ritmo de
+sesión y tope de deuda"):
+- Se hacen EN EL CHAT, al momento: el usuario contesta ahí y Claude
+  corrige ahí. Sin archivo de arranque, sin `/entrega`, sin registro.
+- Solo lleva archivo de arranque el que exige ESCRIBIR UN PROGRAMA para
+  compilar (y cuenta contra el tope de deuda).
+- Crucigramas, Code Magnets triviales y puzzles de nicho: OPCIONALES.
+  Claude los ofrece en una línea; si el usuario no los hace, no son
+  deuda y no se anotan en ningún lado.
+- El usuario los intenta ANTES de ver la solución; Claude corrige con
+  pistas primero, no con la solución completa (salvo pedido explícito).
 
 ### Al proponer o registrar CUALQUIER ejercicio — REGLA PERMANENTE
+
+Desde 2026-11-30 solo se crean archivos de arranque para PROGRAMAS
+(el del capítulo, un RE-ESTUDIO o un repaso). El formato LIBRO
+(libNN.md) queda solo para los archivos que ya existen.
 
 Registro DOBLE + archivo de arranque creado por Claude:
 
@@ -186,45 +194,45 @@ Registro DOBLE + archivo de arranque creado por Claude:
    usuario empezó a resolverlo: las correcciones van al chat y a
    EJERCICIOS.md, nunca sobre el trabajo del usuario.
 
-### Sistema de repasos (repetición espaciada) — REGLA PERMANENTE
+### Sistema de repasos — REGLA PERMANENTE (reformado 2026-11-30)
 
-- Cuando un ejercicio pasa a [x] completado, Claude agenda sus repasos
-  en la sección REPASOS PROGRAMADOS de EJERCICIOS.md: 1er repaso ~3-4 días después
-  de completarlo, 2do ~2 semanas después del 1ro, 3ro ~1 mes después
-  del 2do.
-- Al arrancar cada sesión, Claude compara esas fechas con la fecha
-  actual y avisa qué repasos están vencidos. Máximo 1 repaso por día,
-  para no quitarle tiempo al material nuevo; si hay varios vencidos,
-  primero el más antiguo.
-- El repaso se hace DESDE CERO: el usuario vuelve a resolver el
-  ejercicio en ejercicios/repasos/ejNN-rX/ (o libNN-rX.md si fue del
-  libro) SIN mirar su solución anterior. Al arrancar un repaso
-  (`/repaso`), Claude crea su archivo de arranque con el mismo
-  formato de la regla de ejercicios (enunciado + prompt de entrega
-  en comentarios), cuidando de NO incluir nada de la solución
-  original ni pistas nuevas. Claude NUNCA muestra ni resume la
-  solución original antes de un repaso: solo repite el enunciado.
-  Releer no fija el conocimiento; volver a resolver sí.
-- Al corregir un repaso, Claude compara la versión nueva con la
-  original: qué mejoró, qué error se repitió y por qué, y lo anota en
-  EJERCICIOS.md. Si salió bien, agenda el siguiente repaso del ciclo;
-  si salió mal, acorta el intervalo (nuevo repaso en ~3 días).
-- GRADUACIÓN: cuando el 3er repaso (r3) de un ejercicio sale bien, el
-  ejercicio se GRADÚA: no se le agendan más repasos individuales y sus
-  conceptos pasan a la lista "CONCEPTOS DOMINADOS" (su propia sección al
-  final de EJERCICIOS.md: una línea por concepto, sin historia).
-- Si un repaso sale mal DOS veces seguidas, el concepto se marca para
-  RE-ESTUDIO: releer la sesión de la guía donde se explicó (en
-  GUIA-JAVA.md; si no está ahí, está en GUIA-ARCHIVO.md) + un
-  ejercicio nuevo del profe sobre ese mismo tema.
-- REPASOS INTEGRADORES: cuando CONCEPTOS DOMINADOS tenga 3 o más
-  entradas, Claude puede proponer (máximo 1 por semana) un ejercicio
-  NUEVO que combine 2-3 conceptos de esa lista. Se registra y entrega
-  como cualquier ejercicio del profe (con ruta exacta + mensaje ya
-  relleno). Resolver lo mismo en un contexto nuevo fija más que
-  repetir el ejercicio idéntico.
-- Los formatos de entrada (ejercicio del profe, del libro, repaso) están
-  al principio de EJERCICIOS.md: se copian de ahí, no se duplican acá.
+Antes, cada práctica completada generaba 3 repasos (r1/r2/r3) y esa
+deuda crecía más rápido de lo que se podía pagar. Ahora:
+- Práctica que sale BIEN → se CIERRA, sin repasos agendados: la sostienen
+  Anki (diario), las notas del vault y el `/examen` cada ~2 semanas, que
+  repasa muchos conceptos de una vez.
+- Práctica que sale MAL → UN repaso a ~3 días en REPASOS PROGRAMADOS.
+  Si sale bien, se cierra. Si sale mal → RE-ESTUDIO: releer la sesión de
+  la guía (donde viva: guía activa o GUIA-ARCHIVO.md) + práctica nueva
+  del profe sobre ese tema + checklist de ToDo/.
+- Un concepto que se cae en un `/examen` → también UN repaso a ~3 días.
+- El repaso se hace DESDE CERO en ejercicios/repasos/ (`/repaso` crea el
+  arranque solo con el enunciado: nunca la solución original ni pistas
+  nuevas). Al corregir, Claude compara con la versión original: qué
+  mejoró, qué error se repitió y por qué.
+- CONCEPTOS DOMINADOS (sección al final de EJERCICIOS.md, una línea por
+  concepto): entra un concepto cuando sale SÓLIDO en dos `/examen`
+  distintos; sale si después se cae en uno.
+- Máximo 1 repaso por sesión, y DESPUÉS de la tanda (ver "Ritmo de
+  sesión y tope de deuda").
+
+### Ritmo de sesión y tope de deuda — REGLA PERMANENTE (2026-11-30)
+
+Reforma "práctica liviana", pedida por el usuario: se pasaba más tiempo
+en ejercicios y repasos que leyendo, y al llegar a la tanda ya estaba
+harto. Practicar no se recorta: se hace menos veces, mejor y con menos
+papeleo.
+- LA TANDA VA PRIMERO, con la cabeza fresca. La práctica viene después:
+  UNA sola cosa por sesión (entrega, repaso o ejercicio), ~20-30 min.
+  Si no queda energía, no se hace y no pasa nada.
+- UN PROGRAMA POR CAPÍTULO: al cerrar cada capítulo, Claude propone UNA
+  práctica de producir algo completo (un mini programa con archivo de arranque en ejercicios/) que use lo de la
+  capítulo, priorizando los conceptos 80%. Es la práctica principal.
+  Fuera de eso, prácticas del profe solo como RE-ESTUDIO.
+- TOPE DE DEUDA: máximo 3 cosas abiertas en EJERCICIOS.md (prácticas
+  [ ]/[~] + repasos programados). Si ya hay 3, no se crea nada nuevo:
+  lo que surja se hace en el chat.
+- Repaso de fondo: Anki diario (~5 min) + `/examen` cada ~2 semanas.
 
 ### EJERCICIOS.md solo guarda lo VIVO — REGLA PERMANENTE
 
@@ -460,9 +468,9 @@ prolijidad es trabajo de Claude.
    línea cada uno), el código solo si hace falta para un punto, y las
    dudas. Si aparece sintaxis o una base no vista, FRENAR y explicarla
    primero (en el chat y en un bloque del profe).
-4. Si la tanda trae ejercicios del libro: avisar cuáles son y dejar
-   que el usuario los intente a mano (o registrarlos como pendientes),
-   aplicando la regla de cierre (ruta + comando de entrega relleno).
+4. Si la tanda trae ejercicios del libro: se hacen EN EL CHAT (regla
+   "El libro trae ejercicios propios"); archivo de arranque solo si hay
+   que escribir un programa. Los opcionales se ofrecen en una línea.
 5. Verificar comprensión con 1-2 preguntas cortas antes de cerrar.
 6. Actualizar GUIA-JAVA.md agregando la sesión en FORMATO CORTO
    (5-8 bullets, SIN bloques de código, máx ~15 líneas — el código ya
@@ -475,10 +483,8 @@ prolijidad es trabajo de Claude.
    no tocar los anteriores).
 8. Agregar (al final, sin reescribir el archivo) las tarjetas 80/20 de
    la sesión a ANKI.txt (autocontenidas, tab, 2-5 por tanda).
-9. Si el tema lo amerita, agregar ejercicios a EJERCICIOS.md con su
-   formato, siempre con la referencia "Si te trabás: revisá la Sesión
-   #Y de GUIA-JAVA.md" y aplicando la regla de cierre (ruta + mensaje
-   relleno).
+9. Si la tanda CIERRA un capítulo: proponer su programa (regla "Ritmo
+   de sesión y tope de deuda"), respetando el tope de deuda.
 9-bis. Revisar si la tanda o la corrección de un ejercicio dispara un
    checklist de ToDo/ (crear uno nuevo, o agregarle un punto porque
    apareció un error que no cubría). Ver la regla de la carpeta ToDo/.
@@ -519,11 +525,12 @@ Es lo primero de CADA sesión. Claude:
 
    | # | Si encuentra... | La sesión de hoy es |
    | --- | --- | --- |
-   | 1 | un repaso VENCIDO en REPASOS PROGRAMADOS | **REPASO** (el más antiguo primero) |
-   | 2 | un ejercicio [~] en curso que el usuario ya entregó | **ENTREGA** |
-   | 3 | material sin explicar en paginas/ | **TANDA** |
-   | 4 | ejercicios [ ] pendientes y nada de material nuevo | **EJERCICIO** |
-   | 5 | nada de lo anterior | **PREGUNTA** qué quiere hacer |
+   | 1 | el PLAN DE REGRESO sin terminar (línea del INICIO RÁPIDO; detalle en RUTA.md) | **su próximo paso** (alterna repaso de capítulo y tanda) |
+   | 2 | material sin explicar en paginas/ | **TANDA** (y después, si sobra energía, UNA práctica de las filas 3-5) |
+   | 3 | un ejercicio [~] en curso que el usuario ya entregó | **ENTREGA** |
+   | 4 | un repaso VENCIDO en REPASOS PROGRAMADOS | **REPASO** (el más antiguo primero) |
+   | 5 | ejercicios [ ] pendientes | **EJERCICIO** |
+   | 6 | nada de lo anterior | **PREGUNTA** qué quiere hacer |
 
    Si el usuario dio contexto al invocar el comando, ese contexto manda
    sobre la detección automática.
@@ -594,10 +601,7 @@ En los dos casos **lo dice Claude**, no lo adivina el usuario.
 El usuario tampoco tiene que acordarse de evaluarse. Claude lo PROPONE
 en UNA línea dentro del bloque `▶ SIGUE` cuando pasa cualquiera de esto:
 
-- CONCEPTOS DOMINADOS sumó 3 entradas desde el último examen.
 - Se cerró un capítulo o un bloque grande del libro.
-- Se graduó un ejercicio (r3 bien): el examen confirma que el concepto
-  se sostiene FUERA del ejercicio donde se aprendió.
 - Un concepto lleva 3+ semanas sin aparecer en ninguna práctica.
 - Pasaron ~2 semanas desde el último examen (línea "Último examen" del
   INICIO RÁPIDO, que Claude actualiza al terminar cada uno).

@@ -23,10 +23,10 @@ Read: ya lo tenés cargado), respetando el presupuesto de contexto:
    los puntos clave en una línea cada uno y lo que haga falta para
    entender. Si aparece sintaxis o una base que no vimos, frená y
    explicala primero.
-4. Si la tanda trae ejercicios del libro, avisame cuáles son y creales
-   su archivo de arranque (código → `ejercicios/ejNN-nombre/`;
-   papel → `ejercicios/libNN-nombre.md`), con el `/entrega` relleno al
-   final y sin nada de la solución.
+4. Si la tanda trae ejercicios del libro, hacémelos EN EL CHAT (te
+   contesto ahí). Archivo de arranque solo si hay que escribir un
+   programa; los opcionales (crucigramas, puzzles) ofrecelos en una
+   línea. Si la tanda cierra el capítulo, proponé su programa.
 5. Verificá que entendí con 1-2 preguntas cortas antes de cerrar.
 
 Cuando termines de explicar, en el mismo turno:
