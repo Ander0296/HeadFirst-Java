@@ -654,3 +654,7 @@ Una clase abstracta tiene constructor: corre cada vez que se crea una subclase.
 s129 — compilador vs. JVM (relectura):
 Animal a = new Wolf(); a.makeNoise(); corre la versión de Wolf.
 El compilador mira la referencia; la JVM mira el objeto real.
+
+s130 — contrato del supertipo y referencia vs. objeto (relectura):
+Animal a = new Dog(); la referencia es Animal, el objeto es un Dog.
+Una superclase promete qué métodos existen; cada subclase decide cómo hacerlos.

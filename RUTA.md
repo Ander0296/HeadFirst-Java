@@ -44,7 +44,7 @@ caps. 1-6 salieron firmes y lo que lo hace sentir perdido son los 7-9):
    ~100 pág. (~19 tandas) contra ~150 (~28). Si un tramo se apoya en una
    página salteada, se agrega en el momento. TRAMOS (marcar al terminar):
    - [x] T1 pág. 493-500: qué método corre; compilador vs. JVM (Ses. #90-91) → Sesión #129, 30/11
-   - [ ] T2 pág. 514-520: polimorfismo, arreglos y argumentos (#94-95)
+   - [ ] T2 pág. 514-520: polimorfismo, arreglos y argumentos (#94-95) → 512-516 en la Sesión #130 (22/12); falta 517-520
    - [ ] T3 pág. 541-557: clases y métodos abstractos (#100-102)
    - [ ] T4 pág. 565-591: Object, `getClass()`, cast hacia abajo (#104-109)
    - [ ] T5 pág. 591-609: herencia múltiple, interfaces, cuándo cada una (#110-112)

@@ -7,10 +7,10 @@ Ejercicios: ver EJERCICIOS.md.
 
 ## INICIO RÁPIDO
 
-- Última página: 685 de 1629 (42%) — cap. 9, `super(name)`: constructor de la superclase con argumentos (Sesión #128). **Próximo: pág. 687** (la pantalla que sigue a la de MakeHippo/"Buffy"). Se lee en la app de Android: número de página ABAJO A LA IZQUIERDA; salta de a 2 por pantalla sin perder contenido. ⚠ `paginas/` es la carpeta de TODAS las capturas del sistema: la tanda son las más nuevas, a pantalla completa (1918x1078) y sacadas seguidas. Deuda de páginas: PENDIENTES.md.
-- Última sesión: **Sesión #129** (relectura T1, 7 pantallazos, 2026-11-30: pág. 493-500, qué método corre y compilador vs. JVM). La #128 fue la última tanda NUEVA (pág. 681-685).
-- PRÓXIMA SESIÓN: `/rename java-s157` (sale SIEMPRE de esta línea, NO se calcula: es un contador distinto al de las tandas. La última fue java-s156 (30/11): elección de la relectura selectiva + tramo T1, Sesión #129.)
-- **PLAN DE REGRESO** (RUTA.md, desde 30/11; NO se reinicia el libro). 1. borrón ✅ → 2. diagnóstico ✅ (30/11; flojos: caps. 5, 7-8, 9) → REORDENADO (decisión del usuario): Próximo paso: **3. relectura SELECTIVA de los caps. 7 y 8**, 6 tramos en RUTA.md (T1 ✅; **próximo T2 = pág. 514-520**) → 4. volver al cap. 9 en la pág. 687 → 5. repaso rápido de los caps. 1-6 con el vault (cap. 5 primero). Reforma "práctica liviana" (CLAUDE.md): tanda primero, ejercicios del libro en el chat, un programa por capítulo, repasos solo de lo que sale mal, tope de 3 cosas abiertas.
+- Última página: 685 de 1629 (42%) — cap. 9, `super(name)`: constructor de la superclase con argumentos (Sesión #128). **Próximo: pág. 687** (la pantalla que sigue a la de MakeHippo/"Buffy"). Se lee en la app de Android: número de página ABAJO A LA IZQUIERDA; salta de a 2 por pantalla sin perder contenido. ⚠ `paginas/` es la carpeta de TODAS las capturas del sistema: la tanda son las más nuevas, a pantalla completa (1918x1078) y sacadas seguidas. **Este libro va por PANTALLAZOS** (el usuario, 22/12: no pedirle texto pegado): tandas de 3-5. Carpeta vaciada el 22/12: toda captura del libro posterior es material nuevo. Deuda de páginas: PENDIENTES.md.
+- Última sesión: **Sesión #130** (relectura T2, 1ª parte, 5 pantallazos, 2026-12-22: pág. 512-516, contrato del supertipo y los 3 pasos). La #128 fue la última tanda NUEVA (pág. 681-685).
+- PRÓXIMA SESIÓN: `/rename java-s158` (sale SIEMPRE de esta línea, NO se calcula: es un contador distinto al de las tandas. La última fue java-s157 (22/12): regreso tras 3 semanas (el usuario está de vacaciones; meta: 1 tanda por día, 4-5 días/semana), paginas/ vaciada + Sesión #130.)
+- **PLAN DE REGRESO** (RUTA.md, desde 30/11; NO se reinicia el libro). 1. borrón ✅ → 2. diagnóstico ✅ (30/11; flojos: caps. 5, 7-8, 9) → REORDENADO (decisión del usuario): Próximo paso: **3. relectura SELECTIVA de los caps. 7 y 8**, 6 tramos en RUTA.md (T1 ✅; T2 a medias: **próximo pág. 517-520**) → 4. volver al cap. 9 en la pág. 687 → 5. repaso rápido de los caps. 1-6 con el vault (cap. 5 primero). Reforma "práctica liviana" (CLAUDE.md): tanda primero, ejercicios del libro en el chat, un programa por capítulo, repasos solo de lo que sale mal, tope de 3 cosas abiertas.
 - Abierto: ej20 + 2 repasos al 03/12 (3 de 3, tope LLENO). Errores a vigilar: llamar "cast" a `parseInt`, olvidar el `super()` invisible (salida A-D-P, no solo P), media consigna, "no se ejecuta" cuando revienta, no nombrar la excepción, "lista" por arreglo, hardcodear en vez de `.length`, no EVALUAR la condición con el valor real (ToDo/entregar-un-ejercicio.md).
 - SPOILERS leídos y NO explicados (retomar solo al entregarse cada ejercicio): pág. 197-199, 257, 260-263 (próximo triage; el resto se dio de baja el 30/11).
 - Último triage (`/pendientes`): **2026-11-30** — BORRÓN (plan de regreso): bajas de 15 repasos, 6 ejercicios, el Ready-Bake de GameHelper y 4 grupos de spoilers (ver PENDIENTES.md). PENDIENTES.md: vacío. Ritmo real: **5,35 pág./tanda** (128 tandas, pág. 685) → faltan **~177 tandas** (~118 con TEXTO). Del 19/10 al 30/11: solo 2 tandas.
@@ -325,6 +325,7 @@ Ejercicios: ver EJERCICIOS.md.
 | super(arguments)                 | super con argumentos | `super(name);` llama al constructor de la superclase que recibe esos tipos (`Animal(String)`). Obligatorio si la superclase no tiene constructor sin argumentos. |
 | cannot be applied to given types | no se puede aplicar a los tipos dados | Error del compilador: llamaste a un método o constructor con argumentos que no coinciden con su firma (ej: el `super();` implícito cuando la superclase solo tiene `Animal(String)`). |
 | dynamic method dispatch (dynamic binding) | despacho dinámico (enlace dinámico) | Cómo decide Java qué método sobrescrito corre: el compilador solo verifica que el tipo de la REFERENCIA tenga el método; al ejecutar, la JVM busca desde la clase del OBJETO real hacia arriba ("gana la más baja"). |
+| Liskov Substitution Principle (LSP)   | Principio de Sustitución de Liskov | La "L" de SOLID: donde se espera un supertipo tiene que servir cualquier subclase, sin romper el programa |
 
 ============================================================
 (SESIONES — desde la #86 en formato CORTO: 5-8 bullets, sin bloques
@@ -394,6 +395,17 @@ SESIÓN #129 — 2026-11-30 — RELECTURA T1: qué método corre, compilador vs.
 - Ejercicios de la tanda: Sharpen "Musician / Rock Star / Fan..." (pág. 496): no lo quiso hacer (opcional, no es deuda).
 - Chequeo: (b) `a.howl()` no compila, lo decide el compilador → BIEN. (a) razonamiento bien (sube de Wolf a Canine), pero dijo "la versión de Wolf" (es la de Canine) y no dijo quién decide (media consigna otra vez).
 - PRÓXIMO PASO: relectura T2, pág. 514-520.
+
+SESIÓN #130 — 2026-12-22 — RELECTURA T2 (1ª parte): el contrato del supertipo y los 3 pasos (pág. 512-516, 30%)
+- Relectura selectiva (ya vista en la #94). 5 pantallazos (512, 513, 515, 515, 516); 514 cubierta igual.
+- Contrato/protocolo: los métodos heredables de la superclase son una promesa: "cualquier Animal puede hacer esto", con esos argumentos y retornos. Promete QUE el método existe, no CÓMO lo hace cada subclase.
+- "Cualquier Animal" = Animal y toda clase que lo tenga por encima en la jerarquía, abuelos incluidos.
+- Sustitución: donde se espera el supertipo sirve cualquier subclase (`Animal a = new Dog();`), pero no al revés (`Dog d = new Animal();` no compila).
+- 3 pasos: declarar la referencia (su tipo es para siempre), crear el objeto en el heap, vincularlos con `=`.
+- Nota del profe: el `Dog` de la izquierda es el tipo de la referencia (compilador); el de la derecha, la clase del objeto (JVM, `getClass()`). Sustitución = base de Liskov (la L de SOLID), entrevistas. 80%.
+- Ejercicios de la tanda: ninguno.
+- Chequeo: P1 BIEN (`a.sleep()` compila, `a.purr()` no: decide el compilador mirando la referencia `Animal`; impreciso: en la línea 2 dijo que mira `new Cat`). P2 BIEN: `getClass()` da Cat por el `new` (se había caído en 2 exámenes; ojo, recién leído: confirmarlo en frío en el repaso).
+- PRÓXIMO PASO: relectura T2, 2ª parte, pág. 517-520.
 
 # ============================================================
 # FORMATO DE CADA SESIÓN (referencia para Claude — copiar y llenar)
