@@ -28,7 +28,9 @@ Read: ya lo tenés cargado), respetando el presupuesto de contexto:
    contesto ahí). Archivo de arranque solo si hay que escribir un
    programa; los opcionales (crucigramas, puzzles) ofrecelos en una
    línea. Si la tanda cierra el capítulo, proponé su programa.
-5. Verificá que entendí con 1-2 preguntas cortas antes de cerrar.
+5. Verificá que entendí con 1-2 preguntas cortas antes de cerrar. Cuando
+   las conteste y me corrijas, vaciá `Tanda actual.md` (CLAUDE.md, paso
+   5-bis).
 
 Cuando termines de explicar, en el mismo turno:
 - si hubo pantallazos, movelos a `paginas/leidas/` (el texto del vault

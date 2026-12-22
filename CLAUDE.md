@@ -480,6 +480,12 @@ prolijidad es trabajo de Claude.
    "El libro trae ejercicios propios"); archivo de arranque solo si hay
    que escribir un programa. Los opcionales se ofrecen en una línea.
 5. Verificar comprensión con 1-2 preguntas cortas antes de cerrar.
+5-bis. VACIAR `Tanda actual.md` del vault cuando la tanda termina
+   (decisión del usuario, 2026-12-22): apenas se corrigen las respuestas
+   de esas preguntas, o en `/cambio` o `/cierre`, lo que pase primero.
+   Queda el archivo VACÍO (0 bytes), no se borra: `Inicio.md` lo enlaza.
+   Antes de vaciar, mirar cómo empieza: si NO tiene el frontmatter de
+   Claude, es material nuevo pegado por el usuario y NO se toca.
 6. Actualizar GUIA-JAVA.md agregando la sesión en FORMATO CORTO
    (5-8 bullets, SIN bloques de código, máx ~15 líneas — el código ya
    vive en el chat, el libro y los ejercicios; ver el formato de
@@ -534,7 +540,7 @@ Es lo primero de CADA sesión. Claude:
    | # | Si encuentra... | La sesión de hoy es |
    | --- | --- | --- |
    | 1 | el PLAN DE REGRESO sin terminar (línea del INICIO RÁPIDO; detalle en RUTA.md) | **su próximo paso** (alterna repaso de capítulo y tanda) |
-   | 2 | material sin explicar: `Tanda actual.md` del vault NO empieza con el frontmatter (`---` / `capitulo:`), o hay pantallazos en paginas/ | **TANDA** (y después, si sobra energía, UNA práctica de las filas 3-5) |
+   | 2 | material sin explicar: `Tanda actual.md` del vault tiene texto y NO empieza con el frontmatter (`---` / `capitulo:`; VACÍO = no hay nada), o hay pantallazos en paginas/ | **TANDA** (y después, si sobra energía, UNA práctica de las filas 3-5) |
    | 3 | un ejercicio [~] en curso que el usuario ya entregó | **ENTREGA** |
    | 4 | un repaso VENCIDO en REPASOS PROGRAMADOS | **REPASO** (el más antiguo primero) |
    | 5 | ejercicios [ ] pendientes | **EJERCICIO** |

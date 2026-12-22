@@ -9,6 +9,8 @@ Cerramos el día:
    `EJERCICIOS.md` (repasos agendados incluidos), `MECANOGRAFIA.md` +
    el archivo de ttyper de cada frase nueva, `ANKI.txt` (tarjetas
    autocontenidas) y los checklists de `ToDo/` que haya que tocar.
+   Y vaciá `Tanda actual.md` del vault (CLAUDE.md, flujo, paso 5-bis;
+   si tiene material nuevo sin explicar, no lo toques).
 2. Verificá que TODO ejercicio o repaso pendiente tenga su archivo de
    arranque creado. Si falta alguno, crealo ahora: solo enunciado y
    `/entrega` relleno, nada de código ejecutable.
